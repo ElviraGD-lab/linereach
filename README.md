@@ -12,6 +12,7 @@ LineReach is a QGIS 4 tool. For one municipality it finds the residential buildi
 - [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md): every simplification and the direction of its bias.
 - [`docs/DATA.md`](docs/DATA.md): data sources, licences, and what we found when we used them.
 - [`CHECKS.md`](CHECKS.md): how the result is verified. Written before the first calculation.
+- [`docs/ROADMAP.md`](docs/ROADMAP.md): the versions on the way to 1.0.
 - [`CHANGELOG.md`](CHANGELOG.md): what changed and when.
 
 ## How it is being built

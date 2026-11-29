@@ -9,4 +9,5 @@
 - Decision: results by territory accept any polygon layer of sub-areas, not only Asturian parishes.
 - Decision: two line sources (OpenStreetMap and BTN) are used together (ASSUMPTIONS A3).
 - First trial run of the whole chain on Lena with QGIS 4.2.2; findings in `docs/DATA.md`.
+- Roadmap by versions, 0.1 to 1.0.
 - `CHECKS.md` carried over from the book repository (rules first committed there on 19 November 2026).
