@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it as below."
+title: "LineReach"
+abstract: >-
+  A QGIS 4 tool that finds the residential buildings close to overhead power
+  lines in a municipality and estimates how long a fire engine takes to reach
+  them.
+type: software
+authors:
+  - family-names: Gayanova
+    given-names: Elvira
+    orcid: "https://orcid.org/0009-0002-4252-311X"
+license: Apache-2.0
+repository-code: "https://github.com/ElviraGD-lab/linereach"
+keywords:
+  - QGIS
+  - power lines
+  - emergency response
+  - exposure analysis
+  - open data

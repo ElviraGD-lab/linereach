@@ -1,0 +1,19 @@
+# Checks written before the first calculation
+
+These rules were first written on 19 November 2026, before any data was downloaded or processed, and committed that day to the repository of the book that documents this tool (`field-to-code-pyqgis`, file `CHECKS.md`, commit `995e760`). That commit date is the proof that the rules came before the results. This file continues them. If a rule changes, the change and its reason are recorded below, and results are reported under both versions.
+
+| What we check | How | What counts as a failure |
+|---|---|---|
+| Distances | A random sample of buildings near the lines and far from them, checked by eye on the PNOA orthophoto | On the orthophoto a building is clearly in a different distance band from the calculated one |
+| Totals | Dwellings summed by sub-area against dwellings summed by building | The totals do not match exactly |
+| Dwellings | Cadastre dwellings against an independent official count for the same territory | Large discrepancies that we cannot explain |
+| Travel time | Several routes worked out by hand, and an independent travel-time formula for fire engines | A time of a different order of magnitude |
+| Portability | The same tool run on Cabrales without changing any code | The code has to be changed |
+| Robustness | Recalculation with different distance-band boundaries and road speeds | The list of top-priority line sections changes completely |
+
+Whatever a check shows is a result of the project, including a failure.
+
+## Changes to these rules
+
+- **29 November 2026.** Decided in the project review, before the trial run of that evening; the band boundaries in `config/distance_bands.csv` were set after it. Buildings are compared by distance bands measured from the mapped line, not by the distance to the edge of a regulatory strip (see `docs/ASSUMPTIONS.md`, A1 and A3). Reason: the regulatory distance is 5 m for every line up to 220 kV and 6.1 m at 400 kV, a difference smaller than the positional error of the line data. The wording of the checks above does not change: they already speak of distance bands.
+- **29 November 2026.** "Dwellings summed by parish" became "by sub-area", and the second source for dwellings is named generically. Reason: parishes exist only in Asturias and Galicia; the tool accepts any polygon layer of sub-areas.

@@ -1,0 +1,26 @@
+# LineReach
+
+Homes within reach of overhead power lines, and how long help takes to reach them.
+
+LineReach is a QGIS 4 tool. For one municipality it finds the residential buildings that stand close to overhead power lines, counts the dwellings in them, and estimates how long a fire engine needs to drive there from the nearest station. It reports the result for three kinds of user: by building, by line section, and by territory.
+
+> Status: specification and first trial run (November 2026). There is no released version yet.
+
+## Documents
+
+- [`docs/SPEC.md`](docs/SPEC.md): what the tool does, its inputs and outputs, and what it does not do.
+- [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md): every simplification and the direction of its bias.
+- [`docs/DATA.md`](docs/DATA.md): data sources, licences, and what we found when we used them.
+- [`CHECKS.md`](CHECKS.md): how the result is verified. Written before the first calculation.
+- [`CHANGELOG.md`](CHANGELOG.md): what changed and when.
+
+## How it is being built
+
+The tool is built step by step in the open book *From Field to Code: PyQGIS from Scratch*:
+https://elviragd-lab.github.io/field-to-code-pyqgis/
+
+## Licence
+
+Code: Apache License 2.0 (`LICENSE`).
+
+© 2026 Elvira Gayanova

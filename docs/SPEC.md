@@ -1,0 +1,75 @@
+# LineReach: specification
+
+Version 0.1 (draft), 29 November 2026. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
+
+## 1. The question
+
+For one municipality: **which residential buildings stand close to overhead power lines, and how long does help take to reach them?**
+
+The tool measures consequences, not probability. It says where a line failure would touch homes and how far those homes are from a fire station. It does not say how likely a failure is.
+
+## 2. Users and what each one needs
+
+| User | Decision | Level of the result |
+|---|---|---|
+| Distribution company | Which line sections to patrol and clear first | Line sections |
+| Fire service and 112 | Which homes near lines are far from help | Buildings |
+| Municipality | Where in the territory homes are both near lines and far from help | Sub-areas and a grid |
+
+## 3. Inputs
+
+Everything that depends on the place is an input. Nothing in the code is true only for one municipality.
+
+| Input | Form | Default source in Spain |
+|---|---|---|
+| Municipality boundary | polygon layer | regional or national boundary service |
+| Power lines | one or more line layers, with an optional voltage field | OpenStreetMap and BTN (IGN) |
+| Residential buildings | polygon layer with a dwellings field | Cadastre INSPIRE Buildings |
+| Roads | line layer with a road class field | OpenStreetMap regional extract |
+| Fire stations | point layer or CSV with operating hours | the user's table |
+| Sub-areas (optional) | any polygon layer: parishes, census sections, districts | the user's layer |
+| Road speeds | `config/road_speeds.csv` | values in this repository, to be adjusted to the terrain |
+| Distance bands | `config/distance_bands.csv` | values in this repository |
+| Urgency matrix | `config/urgency_matrix.csv` | to be defined before the first full run |
+
+Buildings and lines are taken inside the municipality (lines also 1 km around it). Roads and fire stations are taken with a margin around it, 20 km by default, because the nearest station and the fastest road may lie outside.
+
+## 4. Calculation
+
+1. **Distance.** For each residential building, the distance from its wall to the nearest line, in metres, in a projected CRS (EPSG:25830 for peninsular Spain). When two line sources are given, the distance to the nearest line in either source is used, and the source is recorded.
+2. **Distance band.** The distance is placed in a band from `distance_bands.csv`. Bands, not a regulatory strip, are the basis of comparison (ASSUMPTIONS A1, A3).
+3. **Dwellings.** The number of dwellings of each building, from the buildings layer.
+4. **Travel time.** The time for a fire engine to drive from the nearest station to the building along free roads, by day (all stations) and by night (stations staffed 24 h). It is a lower bound: no call handling, no turnout, no snow, no fallen trees.
+5. **Urgency class.** From the urgency matrix: distance band × travel-time band → class 1 (first) to 5.
+6. **Line sections.** Lines are cut into sections of equal length; each section gets the dwellings near it and the longest travel time among them.
+
+## 5. Outputs
+
+| # | Output | Format | For whom |
+|---|---|---|---|
+| 1 | Residential buildings with distance, band, dwellings, travel time, class | GeoPackage | fire service, 112 |
+| 2 | Line sections with dwellings nearby, longest travel time, class | GeoPackage | distribution company |
+| 3 | Table by sub-area | GeoPackage and CSV | municipality |
+| 4 | Grid of urgency zones, no individual buildings | GeoTIFF | municipality, public |
+| 5 | Completeness map of the line data | GeoPackage | everyone |
+| 6 | Run report: inputs, their dates and versions, tool version, parameters | text | anyone who repeats the run |
+
+## 6. What the tool does not do
+
+- It does not check compliance with ITC-LAT 07: that needs the real conductor geometry and sag.
+- It does not say who loses power: that needs the network topology, which is not open.
+- It does not assess electromagnetic fields.
+- It does not claim that every mapped line is overhead.
+- It does not estimate the probability of a line failure.
+
+## 7. Privacy
+
+The building layer stays with whoever runs the tool. Publications carry only totals by territory, and cells or sub-areas with very few buildings are suppressed.
+
+## 8. Platform
+
+QGIS 4: developed on 4.2, to be verified on the 4.4 long-term release before version 1.0. A Processing algorithm packaged as a plugin, with no Python dependencies beyond QGIS. Code under Apache-2.0.
+
+## 9. Acceptance
+
+Version 1.0 is accepted when every check in `CHECKS.md` has been run on Lena and reported, and the tool has run on Cabrales and one more municipality without any change to the code.

@@ -1,0 +1,11 @@
+.DS_Store
+data/
+out/
+__pycache__/
+*.pyc
+*.qgs~
+*.qgz~
+.env
+
+# Russian working notes never go to this repository
+*.ru.md

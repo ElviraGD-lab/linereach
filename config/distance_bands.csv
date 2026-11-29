@@ -1,0 +1,6 @@
+band,from_m,to_m,label
+1,0,10,under or beside the conductors
+2,10,25,very close
+3,25,50,close
+4,50,100,near
+5,100,,beyond 100 m
