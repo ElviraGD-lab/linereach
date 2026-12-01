@@ -64,11 +64,11 @@ Buildings and lines are taken inside the municipality (lines also 1 km around it
 
 ## 7. Privacy
 
-The building layer stays with whoever runs the tool. Publications carry only totals by territory, and cells or sub-areas with very few buildings are suppressed.
+The building layer stays with whoever runs the tool. Publications carry only totals by territory, and the number is not shown for cells or sub-areas with fewer than 5 buildings.
 
 ## 8. Platform
 
-QGIS 4: developed on 4.2, to be verified on the 4.4 long-term release before version 1.0. A Processing algorithm packaged as a plugin, with no Python dependencies beyond QGIS. Code under Apache-2.0.
+QGIS 4: developed and verified on 4.4, the first long-term release of the 4 series. A Processing algorithm packaged as a plugin, with no Python dependencies beyond QGIS. Code under Apache-2.0.
 
 ## 9. Acceptance
 

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 1 December 2026
+- Platform: the tool is developed and verified on QGIS 4.4, the first long-term release of the 4 series (released on 20 November 2026).
+- Privacy: the number is not shown for cells or sub-areas with fewer than 5 buildings.
+
 ### 29 November 2026
 - The tool gets its own repository and name, LineReach. Until now it lived only inside the book *From Field to Code: PyQGIS from Scratch*.
 - Specification 0.1, assumptions A1–A7, data register.
