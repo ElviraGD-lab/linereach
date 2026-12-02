@@ -27,7 +27,7 @@ Trial run on Lena, 29 November 2026 (OpenStreetMap of that day; BTN file of 26 J
 
 Total length inside the municipality is almost the same (OSM 205.1 km, BTN 202.5 km), but they are partly different lines. Residential buildings within 25 m of a line: 153 by OSM, 156 by BTN, only 81 in both, 228 in either.
 
-**Decision.** Both sources are used together and the nearest line of either counts. The first band is 0–10 m, wider than the positional agreement and the BTN specification (standard deviation 3 m, maximum 5 m). The completeness map (output 5) shows where the sources disagree.
+**Decision.** Both sources are used together and the nearest line of either counts. The first band is 0–10 m, wider than the positional agreement and the BTN specification (root mean square error 3 m, maximum 5 m; IGN, *Base Topográfica Nacional (BTN). Especificaciones*, section 4.1, <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>). The completeness map (output 5) shows where the sources disagree.
 
 **Limits of this evidence.** Agreement between two sources is not accuracy against the ground: both may come from the same imagery. One municipality only. The orthophoto check in `CHECKS.md` is the independent test.
 

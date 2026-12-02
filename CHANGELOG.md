@@ -4,6 +4,7 @@
 
 ### 2 December 2026
 - Distance bands: the lower boundary belongs to the band and the upper one does not (`from_m <= distance < to_m`).
+- Assumptions A3: the BTN positional accuracy is a root mean square error of 3 m (not a standard deviation), maximum 5 m; the IGN specification is now cited.
 
 ### 1 December 2026
 - Platform: the tool is developed and verified on QGIS 4.4, the first long-term release of the 4 series (released on 20 November 2026).
