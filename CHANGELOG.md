@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 2 December 2026
+- Distance bands: the lower boundary belongs to the band and the upper one does not (`from_m <= distance < to_m`).
+
 ### 1 December 2026
 - Platform: the tool is developed and verified on QGIS 4.4, the first long-term release of the 4 series (released on 20 November 2026).
 - Privacy: the number is not shown for cells or sub-areas with fewer than 5 buildings.
