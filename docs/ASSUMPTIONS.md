@@ -4,7 +4,7 @@ Every simplification is recorded here with its reason and the direction in which
 
 ## A1. The regulatory distance is context, not the basis of comparison
 
-ITC-LAT 07, section 5.12.2 (Guía Técnica de Aplicación, April 2019, rev. 2, p. 67): buildings shall not be built in the overflight strip increased on both sides by `3.3 + Del` metres, with a minimum of 5 m. With Del from table 15 this gives 5 m for every voltage up to 220 kV and 6.1 m at 400 kV.
+RD 223/2008, ITC-LAT 07, section 5.12.2 and table 15 in section 5.2 (BOE-A-2008-5269, consolidated text, <https://www.boe.es/eli/es/rd/2008/02/15/223/con>; explained in the Guía Técnica de Aplicación, April 2019, rev. 2): buildings shall not be built in the overflight strip increased on both sides by `3.3 + Del` metres, with a minimum of 5 m. With Del from table 15 this gives 5 m for every voltage up to 220 kV and 6.1 m at 400 kV.
 
 **Decision.** The tool does not compare buildings by their distance to the edge of this strip. The difference between voltages (1.1 m) is smaller than the positional error of the line data (A3), so such a comparison would claim a precision the data does not have.
 
