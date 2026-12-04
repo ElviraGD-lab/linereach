@@ -7,7 +7,7 @@ These rules were first written on 19 November 2026, before any data was download
 | Distances | A random sample of buildings near the lines and far from them, checked by eye on the PNOA orthophoto | On the orthophoto a building is clearly in a different distance band from the calculated one |
 | Totals | Dwellings summed by sub-area against dwellings summed by building | The totals do not match exactly |
 | Dwellings | Cadastre dwellings against an independent official count for the same territory | Large discrepancies that we cannot explain |
-| Travel time | Several routes worked out by hand, and an independent travel-time formula for fire engines | A time of a different order of magnitude |
+| Travel time | Several routes worked out by hand, and a comparison with an independent routing engine (openrouteservice) on a random sample of station–building pairs | A time of a different order of magnitude |
 | Portability | The same tool run on Cabrales without changing any code | The code has to be changed |
 | Robustness | Recalculation with different distance-band boundaries and road speeds | The list of top-priority line sections changes completely |
 
@@ -17,3 +17,4 @@ Whatever a check shows is a result of the project, including a failure.
 
 - **29 November 2026.** Decided in the project review, before the trial run of that evening; the band boundaries in `config/distance_bands.csv` were set after it. Buildings are compared by distance bands measured from the mapped line, not by the distance to the edge of a regulatory strip (see `docs/ASSUMPTIONS.md`, A1 and A3). Reason: the regulatory distance is 5 m for every line up to 220 kV and 6.1 m at 400 kV, a difference smaller than the positional error of the line data. The wording of the checks above does not change: they already speak of distance bands.
 - **29 November 2026.** "Dwellings summed by parish" became "by sub-area", and the second source for dwellings is named generically. Reason: parishes exist only in Asturias and Galicia; the tool accepts any polygon layer of sub-areas.
+- **4 December 2026.** Travel time: "an independent travel-time formula for fire engines" is replaced by a comparison with an independent routing engine (openrouteservice, HeiGIT) on a random sample of station–building pairs. Reason: we found no travel-time formula for fire engines that has been validated on mountain roads. Limit of the new check: the routing engine also uses OpenStreetMap roads, so it tests our graph, algorithm and speeds, not the road data itself; this is stated wherever the result is reported. At the time of the change, travel times existed only in the trial run of 29 November 2026; the formula had not been applied to them.

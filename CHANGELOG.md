@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 4 December 2026
+- Platform: the tool runs in QGIS 3.44 and 4.x; it is developed on 4.4 and checked on 3.44 (`docs/SPEC.md`, section 8).
+- Specification: the code has two layers, a core in plain Python without QGIS and a QGIS layer (`docs/SPEC.md`, section 8).
+- Checks: the travel-time check compares with an independent routing engine instead of a travel-time formula; the reason is recorded in `CHECKS.md`.
+- Roadmap: tests and QGIS 3.44 support in 0.2; automatic tests in 0.9.
+
 ### 3 December 2026
 - Assumptions A1: the regulation is cited from its official text in the BOE; the ministry guide is kept as the explanation.
 

@@ -1,6 +1,6 @@
 # LineReach: specification
 
-Version 0.1 (draft), 29 November 2026. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
+Version 0.1 (draft), 29 November 2026; section 8 updated on 4 December 2026. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
 
 ## 1. The question
 
@@ -68,7 +68,9 @@ The building layer stays with whoever runs the tool. Publications carry only tot
 
 ## 8. Platform
 
-QGIS 4: developed and verified on 4.4, the first long-term release of the 4 series. A Processing algorithm packaged as a plugin, with no Python dependencies beyond QGIS. Code under Apache-2.0.
+QGIS 3.44 and 4.x. Developed and verified on 4.4, the first long-term release of the 4 series, and checked on 3.44, the long-term release that most organisations run until the 4 series enters the long-term channel (planned for 26 March 2027). A Processing algorithm packaged as a plugin, with no Python dependencies beyond QGIS. Code under Apache-2.0.
+
+The code has two layers. The **core** holds the rules and calculations that need no map (the regulatory strip, distance bands, voltage parsing, settings, the urgency matrix); it is plain Python with no QGIS imports, so it is tested on its own. The **QGIS layer** reads layers, measures geometry, builds the road graph, writes the outputs and provides the algorithm and the plugin.
 
 ## 9. Acceptance
 
