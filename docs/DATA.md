@@ -1,28 +1,42 @@
 # Data register
 
-Every source the tool reads: where it comes from, its licence, and what we found when we actually used it. "Checked" means the data itself was opened on that date.
+Version 0.1, 2026-12-06. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
 
-| Source | What | Access | CRS | Licence | Checked |
-|---|---|---|---|---|---|
-| IDEAS (Principado de Asturias), `UnidadesAdministrativas:Concejos` | 78 municipality boundaries; field `CODIGO_INE` | WFS 2.0.0, `https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer` | EPSG:25830 | CC BY 4.0 | 29.11.2026 |
-| IDEAS, `UnidadesAdministrativas/MapServer/3` (Parroquias) | 859 parishes; fields `concejo`, `code`, `topo_ofi` | ArcGIS REST only (not in the WFS) | EPSG:25830 | CC BY 4.0 | 29.11.2026 |
-| OpenStreetMap, power lines | ways `power=line`, `power=minor_line`; `voltage` in volts where tagged | Overpass API | EPSG:4326 | ODbL 1.0 | 29.11.2026 |
-| OpenStreetMap, roads and fire stations | `highway=*`, `amenity=fire_station` | Geofabrik regional extract, `asturias-latest.osm.pbf` (36.8 MB), read with the GDAL OSM driver | EPSG:4326 | ODbL 1.0 | 29.11.2026 |
-| BTN (IGN/CNIG), `btn0710l_lin_elec` | overhead lines; voltage in 4 classes, complete | file download of the Energía theme (37.7 MB) | EPSG:4258 | CC BY 4.0, "BTN CC-BY 4.0 ign.es" | file of 26.06.2026 |
-| Cadastre (D.G. del Catastro), INSPIRE Buildings | buildings; `currentUse`, `numberOfDwellings`, `beginning` | ATOM feed by province, ZIP with GML per municipality | EPSG:25830 for Lena | Cadastre INSPIRE licence, version 1.0 (July 2016): public and commercial use of information we have transformed is allowed; the original files must not be redistributed; results must not be presented as "cadastral information". Read on 30.11.2026 | 29.11.2026 (data of 21.08.2026) |
-| SEPA – 112 Asturias | calls by day and municipality, 2012–2026 | received on request; never in git | — | attribution: "Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026." | not used yet |
+## Sources
 
-## Findings from the trial run on Lena (29 November 2026)
+| # | Source | What we take | Where it is offered | Licence |
+|---|---|---|---|---|
+| D1 | IDEAS, Principado de Asturias: Unidades Administrativas | municipality boundary; parishes as sub-areas | IDEAS map services | CC BY 4.0 |
+| D2 | OpenStreetMap | overhead power lines (`power=line`, `power=minor_line`); roads (`highway=*`) | regional extract, Geofabrik | ODbL 1.0 |
+| D3 | BTN, IGN | power lines, entity 0710L | CNIG Download Centre | CC BY 4.0 |
+| D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service, by province | Cadastre INSPIRE licence 1.0, July 2016 |
+| D5 | PNOA orthophoto, IGN | background for the distance check | IGN map service (WMS) | CC BY 4.0 |
+| D6 | Fire stations | stations and their operating hours | our own table | ours |
 
-1. **Overpass is not reliable for roads.** The power-line query (186 ways) answered at once. The road query for the municipality plus 20 km failed six times on three servers (HTTP 502 and empty answers). The Geofabrik extract worked the first time. Roads are therefore read from a regional extract or from a layer the user supplies.
-2. **The Cadastre server's certificate is not trusted by every client.** Its chain ends in the FNMT root "AC RAIZ FNMT-RCM SERVIDORES SEGUROS". The Python of QGIS 4.2.2 run without the window and the system `curl` of macOS both refused it; a client with a fuller certificate store accepted it. Tested again on 30.11.2026 with the network access of QGIS itself (`QgsBlockingNetworkRequest`): the same refusal, "SSL handshake failed: the issuer certificate of a locally looked up certificate could not be found". The tool therefore does not download Cadastre files: it takes a buildings layer as input, and the ZIP of a municipality is downloaded with a web browser. Certificate checking is never switched off.
-3. **Parishes are not nested exactly in the municipality boundary.** A spatial "within" test kept 8 of the 24 parishes of Lena; selecting by the `concejo` field kept all 24. The parish layer checked here has no dwellings count: the source of the SADEI count by parish is still to be located.
-4. **Cadastre buildings of Lena:** 5155 buildings, 4183 residential, 8196 dwellings, 137 residential buildings with no dwellings recorded, 2 residential buildings outside the IDEAS boundary. Dwellings summed by parish (8192) plus those outside every parish (4) equal the total by building.
-5. **Boundary area:** 318.36 km² from the IDEAS geometry in EPSG:25830, against 315.5 km² in a tourism source used earlier. The official figure is 318.196 km² (SADEI, "Evolución de la superficie municipal", state at 1 January 2026; computed from the IGN boundary lines in ETRS89, Lambert azimuthal equal-area projection). The 0.16 km² difference (0.05 %) comes from the projection: UTM zone 30N is not an equal-area projection.
-6. **Fire stations in OpenStreetMap** within 20 km: Mieres, Proaza, San Martín del Rey Aurelio and Oviedo; Mieres appears twice (a point and a building). None of the four has opening hours tagged. The user's table of stations remains necessary.
-7. **A third line source exists** and was not compared yet: IDEAS `ServiciosInstalaciones:Líneas_eléctricas` (1:5000, flight of 2003, no voltage; fields `COD`, `TIPO`). The type name is written with accents; with them the layer opens in QGIS 4.2.2 over WFS 2.0.0 (30.11.2026: 507 features inside the bounding box of Lena).
+## Attribution
 
-## Licence notes
+Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 
-- Results derived from OpenStreetMap data fall under the ODbL when they are published as a database: attribution "© OpenStreetMap contributors" and share-alike. Published maps and aggregate tables need the attribution.
-- BTN and IDEAS data need their attribution strings on every map and table.
+- D1: `Unidades Administrativas <year> CC-BY 4.0, Administración del Principado de Asturias`
+- D2: `© OpenStreetMap contributors`, linked to [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
+- D3: the data as it is: `BTN <date> CC-BY 4.0 ign.es`; our results: `Obra derivada de BTN <date> CC-BY 4.0 ign.es`
+- D4: not required by the licence; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, <date>`
+- D5: the formula from the service description: `CC BY 4.0 scne.es`
+
+## Conditions
+
+- **D1, D3, D5.** Any use, commercial included. The attribution is visible next to the data: under a map, an image or a table.
+- **D2.** Attribution on every map and table. A database built from these data and given to others is licensed under the ODbL. Maps and tables can carry any licence; on request, the data behind them are offered.
+- **D4.** Public and commercial use only of information we have transformed. The original files are never redistributed: not in this repository, not on the web, not by any other means. Results are never called "cartografía catastral", "información catastral" or anything that could be confused with them.
+- **Data received on request.** None yet. Their conditions are copied here word for word; the files never enter this folder.
+
+## Downloads
+
+| # | File or service | Date of the data | Downloaded | Notes |
+|---|---|---|---|---|
+| D1 | not yet | | | |
+| D2 | not yet | | | |
+| D3 | not yet | | | |
+| D4 | not yet | | | |
+| D5 | not yet | | | |
+| D6 | not yet | | | |

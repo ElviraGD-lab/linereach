@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 6 December 2026
+- Road speeds: every value is now the legal limit for vehicles over 3,500 kg (Reglamento General de Circulación, articles 48 and 50) or is marked as our choice; new columns `legal_type` and `source` (`config/road_speeds.csv`). Assumption A7 rewritten.
+- Assumptions: version 0.2; the findings of the trial run of 29 November 2026 are no longer quoted (they will be recomputed when the data are downloaded).
+- Data register: rewritten as sources, attribution, conditions and downloads (`docs/DATA.md`); licences checked against their official texts. The trial-run findings are no longer quoted.
+- Specification: the default sources of the settings files (section 3).
+
 ### 4 December 2026
 - Platform: the tool runs in QGIS 3.44 and 4.x; it is developed on 4.4 and checked on 3.44 (`docs/SPEC.md`, section 8).
 - Specification: the code has two layers, a core in plain Python without QGIS and a QGIS layer (`docs/SPEC.md`, section 8).

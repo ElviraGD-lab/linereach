@@ -1,17 +1,17 @@
-road_class,speed_kmh
-motorway,90
-trunk,80
-primary,65
-secondary,55
-tertiary,45
-unclassified,35
-residential,30
-living_street,15
-service,20
-track,15
-road,30
-motorway_link,40
-trunk_link,40
-primary_link,40
-secondary_link,40
-tertiary_link,40
+road_class,speed_kmh,legal_type,source
+motorway,90,autopista or autovía,RGC art. 48.1.a
+motorway_link,90,autopista or autovía,RGC art. 48.1.a
+trunk,90,autovía or conventional road: higher limit,RGC art. 48.1.a
+trunk_link,90,autovía or conventional road: higher limit,RGC art. 48.1.a
+primary,80,conventional road,RGC art. 48.1.a
+primary_link,80,conventional road,RGC art. 48.1.a
+secondary,80,conventional road,RGC art. 48.1.a
+secondary_link,80,conventional road,RGC art. 48.1.a
+tertiary,80,conventional road,RGC art. 48.1.a
+tertiary_link,80,conventional road,RGC art. 48.1.a
+unclassified,80,conventional road,RGC art. 48.1.a
+road,80,unknown: conventional road assumed,RGC art. 48.1.a
+residential,50,urban street: higher limit,RGC art. 50.1.c
+track,30,unpaved road,RGC art. 48.1.f
+living_street,20,urban street with pedestrian priority,none: our choice
+service,20,access road,none: our choice

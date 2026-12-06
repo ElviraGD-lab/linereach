@@ -1,6 +1,6 @@
 # LineReach: specification
 
-Version 0.1 (draft), 29 November 2026; section 8 updated on 4 December 2026. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
+Version 0.1 (draft), 29 November 2026; section 8 updated on 4 December 2026, section 3 on 6 December 2026. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
 
 ## 1. The question
 
@@ -28,9 +28,9 @@ Everything that depends on the place is an input. Nothing in the code is true on
 | Roads | line layer with a road class field | OpenStreetMap regional extract |
 | Fire stations | point layer or CSV with operating hours | the user's table |
 | Sub-areas (optional) | any polygon layer: parishes, census sections, districts | the user's layer |
-| Road speeds | `config/road_speeds.csv` | values in this repository, to be adjusted to the terrain |
-| Distance bands | `config/distance_bands.csv` | values in this repository |
-| Urgency matrix | `config/urgency_matrix.csv` | to be defined before the first full run |
+| Road speeds | `config/road_speeds.csv` | settings file, each value with its source |
+| Distance bands | `config/distance_bands.csv` | settings file |
+| Urgency matrix | `config/urgency_matrix.csv` | defined when travel times exist |
 
 Buildings and lines are taken inside the municipality (lines also 1 km around it). Roads and fire stations are taken with a margin around it, 20 km by default, because the nearest station and the fastest road may lie outside.
 
