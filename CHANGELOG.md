@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 8 December 2026
+- Study preregistered on OSF before the data download (registration date 7 December 2026, UTC): doi:10.17605/OSF.IO/2CF6X; link added to `CHECKS.md`.
+
 ### 6 December 2026
 - Road speeds: every value is now the legal limit for vehicles over 3,500 kg (Reglamento General de Circulación, articles 48 and 50) or is marked as our choice; new columns `legal_type` and `source` (`config/road_speeds.csv`). Assumption A7 rewritten.
 - Assumptions: version 0.2; the findings of the trial run of 29 November 2026 are no longer quoted (they will be recomputed when the data are downloaded).
