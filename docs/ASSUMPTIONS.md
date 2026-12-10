@@ -1,6 +1,6 @@
 # Assumptions
 
-Version 0.2, 2026-12-06. Every simplification is recorded here with its reason, the direction in which it biases the result, and the check that can reveal it.
+Version 0.3, 2026-12-10. Every simplification is recorded here with its reason, the direction in which it biases the result, and the check that can reveal it.
 
 ## A1. The regulatory distance is context, not the basis of comparison
 
@@ -40,7 +40,7 @@ BTN maps lines on towers or poles and does not capture underground stretches (sp
 
 ## A5. Dwellings are not people
 
-The cadastre gives dwellings per building. Empty and second homes make people fewer than dwellings; care homes and hotels make them more. Some buildings may have no dwellings recorded; how many is counted when the cadastre is downloaded.
+The cadastre gives dwellings per building. An occupied dwelling usually houses more than one person (Spain, 2021 census: 1.78 inhabitants per dwelling, INE); empty and second homes pull the number of people down, care homes and hotels push it up. Some buildings may have no dwellings recorded; how many is counted when the cadastre is downloaded.
 
 **Effect.** Results are in dwellings and are not converted into people.
 

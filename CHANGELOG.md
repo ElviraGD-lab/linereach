@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 10 December 2026
+- Assumptions: version 0.3. A5 corrected: people can be more or fewer than dwellings; an occupied dwelling usually houses more than one person (INE, 2021 census: 1.78 inhabitants per dwelling).
+- Data register: version 0.2. The IDEAS 1:5000 line layer (D3b) added, licence to be confirmed. Data received on request: the tool reads none; where the study's 112 data are kept is stated.
+
 ### 8 December 2026
 - Study preregistered on OSF before the data download (registration date 7 December 2026, UTC): doi:10.17605/OSF.IO/2CF6X; link added to `CHECKS.md`.
 

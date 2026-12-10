@@ -1,6 +1,6 @@
 # Data register
 
-Version 0.1, 2026-12-06. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
+Version 0.2, 2026-12-10. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
 
 ## Sources
 
@@ -9,6 +9,7 @@ Version 0.1, 2026-12-06. Every source the tool reads: what it is, where it is of
 | D1 | IDEAS, Principado de Asturias: Unidades Administrativas | municipality boundary; parishes as sub-areas | IDEAS map services | CC BY 4.0 |
 | D2 | OpenStreetMap | overhead power lines (`power=line`, `power=minor_line`); roads (`highway=*`) | regional extract, Geofabrik | ODbL 1.0 |
 | D3 | BTN, IGN | power lines, entity 0710L | CNIG Download Centre | CC BY 4.0 |
+| D3b | IDEAS, Principado de Asturias: power lines of the 1:5000 topographic map (2003) | overhead lines | IDEAS | CC BY 4.0 under the IDEAS terms of use; to be confirmed for this layer before use |
 | D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service, by province | Cadastre INSPIRE licence 1.0, July 2016 |
 | D5 | PNOA orthophoto, IGN | background for the distance check | IGN map service (WMS) | CC BY 4.0 |
 | D6 | Fire stations | stations and their operating hours | our own table | ours |
@@ -28,7 +29,8 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 - **D1, D3, D5.** Any use, commercial included. The attribution is visible next to the data: under a map, an image or a table.
 - **D2.** Attribution on every map and table. A database built from these data and given to others is licensed under the ODbL. Maps and tables can carry any licence; on request, the data behind them are offered.
 - **D4.** Public and commercial use only of information we have transformed. The original files are never redistributed: not in this repository, not on the web, not by any other means. Results are never called "cartografía catastral", "información catastral" or anything that could be confused with them.
-- **Data received on request.** None yet. Their conditions are copied here word for word; the files never enter this folder.
+- **D3b.** Used only after its licence has been confirmed for this layer; until then it is not downloaded.
+- **Data received on request.** The tool reads none. The study preregistered on OSF (doi:10.17605/OSF.IO/2CF6X) also uses one dataset released for reuse, the 112 Asturias incidents (SEPA, extraction of 19.11.2026). It is not an input of the tool and never enters this folder; it is kept, with its conditions and attribution, in the data folder of the book that documents the tool.
 
 ## Downloads
 
@@ -37,6 +39,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 | D1 | not yet | | | |
 | D2 | not yet | | | |
 | D3 | not yet | | | |
+| D3b | not yet | | | |
 | D4 | not yet | | | |
 | D5 | not yet | | | |
 | D6 | not yet | | | |
