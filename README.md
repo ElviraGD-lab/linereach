@@ -10,7 +10,7 @@ LineReach is a QGIS tool for QGIS 3.44 and 4.x. For one municipality it finds th
 
 - [`docs/SPEC.md`](docs/SPEC.md): what the tool does, its inputs and outputs, and what it does not do.
 - [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md): every simplification and the direction of its bias.
-- [`docs/DATA.md`](docs/DATA.md): data sources, licences, and what we found when we used them.
+- [`docs/DATA.md`](docs/DATA.md): data sources, attribution, licences and how each dataset is downloaded.
 - [`CHECKS.md`](CHECKS.md): how the result is verified. Written before the first calculation.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): the versions on the way to 1.0.
 - [`CHANGELOG.md`](CHANGELOG.md): what changed and when.

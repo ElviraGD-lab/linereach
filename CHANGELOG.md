@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 12 December 2026
+- README and citation file: the tool is described as running in QGIS 3.44 and 4.x; the description of the data register matches its content.
+
 ### 10 December 2026
 - Assumptions: version 0.3. A5 corrected: people can be more or fewer than dwellings; an occupied dwelling usually houses more than one person (INE, 2021 census: 1.78 inhabitants per dwelling).
 - Data register: version 0.2. The IDEAS 1:5000 line layer (D3b) added, licence to be confirmed. Data received on request: the tool reads none; where the study's 112 data are kept is stated.
