@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### 12 December 2026
+- Data register: version 0.3. First download recorded: municipal boundaries (D1) from the IDEAS WFS, 12 December 2026.
 - README and citation file: the tool is described as running in QGIS 3.44 and 4.x; the description of the data register matches its content.
 
 ### 10 December 2026

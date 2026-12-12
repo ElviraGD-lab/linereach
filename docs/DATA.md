@@ -1,6 +1,6 @@
 # Data register
 
-Version 0.2, 2026-12-10. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
+Version 0.3, 2026-12-12. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
 
 ## Sources
 
@@ -36,7 +36,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 
 | # | File or service | Date of the data | Downloaded | Notes |
 |---|---|---|---|---|
-| D1 | not yet | | | |
+| D1 | IDEAS WFS, `UnidadesAdministrativas:Concejos`; the boundary of the municipality is saved as `output/boundary.gpkg` in the workspace | the state of the service on the day of download | 2026-12-12 | 78 municipalities, EPSG:25830; the file is not kept in this folder |
 | D2 | not yet | | | |
 | D3 | not yet | | | |
 | D3b | not yet | | | |
