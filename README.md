@@ -22,6 +22,6 @@ https://elviragd-lab.github.io/field-to-code-pyqgis/
 
 ## Licence
 
-Code: Apache License 2.0 (`LICENSE`).
+Code: GNU General Public License, version 2 or (at your option) any later version (`LICENSE`). This is the licence of QGIS itself and the one its plugin repository asks for.
 
 © 2026 Elvira Gayanova

@@ -10,7 +10,7 @@ authors:
   - family-names: Gayanova
     given-names: Elvira
     orcid: "https://orcid.org/0009-0002-4252-311X"
-license: Apache-2.0
+license: GPL-2.0-or-later
 repository-code: "https://github.com/ElviraGD-lab/linereach"
 keywords:
   - QGIS

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 13 December 2026
+- Licence of the code changed from Apache 2.0 to GPL-2.0-or-later, before any code of the tool is published: the QGIS plugin repository asks for a licence compatible with GPL version 2 or later, and the tool is built on QGIS, which is GPL-2.0-or-later.
+
 ### 12 December 2026
 - Data register: version 0.3. First download recorded: municipal boundaries (D1) from the IDEAS WFS, 12 December 2026.
 - README and citation file: the tool is described as running in QGIS 3.44 and 4.x; the description of the data register matches its content.
