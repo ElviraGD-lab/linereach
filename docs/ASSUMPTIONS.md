@@ -1,6 +1,6 @@
 # Assumptions
 
-Version 0.3, 2026-12-10. Every simplification is recorded here with its reason, the direction in which it biases the result, and the check that can reveal it.
+Version 0.4, 2026-12-14. Every simplification is recorded here with its reason, the direction in which it biases the result, and the check that can reveal it.
 
 ## A1. The regulatory distance is context, not the basis of comparison
 
@@ -56,7 +56,7 @@ Free roads, one speed per road class, no call handling or turnout time, no one-w
 
 ## A7. Road speeds are a setting
 
-The speed for each road class is in `config/road_speeds.csv`, with its source. Speeds are the legal limits for vehicles over 3,500 kg (Reglamento General de Circulación, RGC, articles 48 and 50). Where an OSM class can be more than one legal road type, the higher limit is taken. Two classes have no legal limit of their own (`living_street`, `service`); their values are our choice and the file says so.
+The speed for each road class is in `config/road_speeds.csv`, with its source. Speeds are the legal limits for lorries (Reglamento General de Circulación, RGC, articles 48 and 50): the main fire engine, a tanker with a pump, is a lorry. Where an OSM class can be more than one legal road type, the higher limit is taken. Two classes have no legal limit of their own (`living_street`, `service`); their values are our choice and the file says so.
 
 **Effect.** Travel time is **understated** wherever the engine drives below the limit. Two exceptions: priority vehicles in an emergency may exceed the limits (RGC article 68), and a paved `track` is counted at the unpaved limit of 30 km/h. There the time may be overstated.
 

@@ -1,6 +1,6 @@
 # Data register
 
-Version 0.6, 2026-12-14. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
+Version 0.7, 2026-12-14. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
 
 ## Sources
 
@@ -18,10 +18,10 @@ Version 0.6, 2026-12-14. Every source the tool reads: what it is, where it is of
 
 Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 
-- D1: `Unidades Administrativas <year> CC-BY 4.0, Administración del Principado de Asturias`
+- D1: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)`, linked to [asturias.es](https://www.asturias.es/); for the municipal boundaries we add `límites municipales: Instituto Geográfico Nacional (IGN)`, the holder named in the description of that layer
 - D2: `© OpenStreetMap contributors`, linked to [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
 - D3: the data as it is: `BTN 2026 CC-BY 4.0 ign.es`; our results: `Obra derivada de BTN 2026 CC-BY 4.0 ign.es`
-- D3b: `Líneas eléctricas MTA05 2003 CC-BY 4.0, Administración del Principado de Asturias` (the IDEAS formula "product, year, CC-BY 4.0, Administración del Principado de Asturias" applied to this layer; 2003 is the year of the flight given in the description of the layer)
+- D3b: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)`, linked to [asturias.es](https://www.asturias.es/)
 - D4: not required by the licence; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, <date>`
 - D5: the formula from the service description: `CC BY 4.0 scne.es`
 

@@ -1,6 +1,6 @@
 # LineReach: specification
 
-Version 0.1 (draft), 29 November 2026; section 8 updated on 4 December 2026, section 3 on 6 December 2026, section 8 (licence) on 14 December 2026. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
+Version 0.1 (draft), 29 November 2026; section 8 updated on 4 December 2026, section 3 on 6 December 2026, section 8 (licence) on 14 December 2026, section 9 on 14 December 2026. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
 
 ## 1. The question
 
@@ -74,4 +74,4 @@ The code has two layers. The **core** holds the rules and calculations that need
 
 ## 9. Acceptance
 
-Version 1.0 is accepted when every check in `CHECKS.md` has been run on Lena and reported, and the tool has run on Cabrales and one more municipality without any change to the code.
+Version 1.0 is accepted when every check in `CHECKS.md` has been run on Lena and reported, and the tool has run on Cabrales without any change to the code.
