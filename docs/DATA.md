@@ -1,6 +1,6 @@
 # Data register
 
-Version 0.3, 2026-12-12. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
+Version 0.4, 2026-12-14. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
 
 ## Sources
 
@@ -20,7 +20,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 
 - D1: `Unidades Administrativas <year> CC-BY 4.0, Administración del Principado de Asturias`
 - D2: `© OpenStreetMap contributors`, linked to [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
-- D3: the data as it is: `BTN <date> CC-BY 4.0 ign.es`; our results: `Obra derivada de BTN <date> CC-BY 4.0 ign.es`
+- D3: the data as it is: `BTN 2026 CC-BY 4.0 ign.es`; our results: `Obra derivada de BTN 2026 CC-BY 4.0 ign.es`
 - D4: not required by the licence; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, <date>`
 - D5: the formula from the service description: `CC BY 4.0 scne.es`
 
@@ -38,7 +38,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 |---|---|---|---|---|
 | D1 | IDEAS WFS, `UnidadesAdministrativas:Concejos`; the boundary of the municipality is saved as `output/boundary.gpkg` in the workspace | the state of the service on the day of download | 2026-12-12 | 78 municipalities, EPSG:25830; the file is not kept in this folder |
 | D2 | not yet | | | |
-| D3 | not yet | | | |
+| D3 | CNIG Download Centre, BTN theme "Energia": file `BTN_T_energia.gpkg`, layer `btn0710l_lin_elec` | release of 26 June 2026 | 2026-12-14 | 18,505 lines for all Spain, EPSG:4258; SHA-256 of the file `824c81f55f50b2e641bf99916d154809cf638b0e9f98a0092695ca5e681b0fc3`; kept in `data/` of the workspace, not in this folder |
 | D3b | not yet | | | |
 | D4 | not yet | | | |
 | D5 | not yet | | | |

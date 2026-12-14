@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 14 December 2026
+- Data register: version 0.4. BTN power lines (D3) downloaded from the CNIG Download Centre on 14 December 2026: theme "Energia", release of 26 June 2026; the attribution now carries the year of the data.
+- Specification: the licence of the code reads GPL-2.0-or-later, as decided on 13 December 2026.
+- Roadmap: the run on a second municipality leaves version 0.2. Until a version is tagged the tool is developed and tested on Lena only; the run on Cabrales belongs to the checks of version 0.9.
+
 ### 13 December 2026
 - Licence of the code changed from Apache 2.0 to GPL-2.0-or-later, before any code of the tool is published: the QGIS plugin repository asks for a licence compatible with GPL version 2 or later, and the tool is built on QGIS, which is GPL-2.0-or-later.
 
