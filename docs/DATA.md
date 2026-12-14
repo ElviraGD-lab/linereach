@@ -1,6 +1,6 @@
 # Data register
 
-Version 0.4, 2026-12-14. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
+Version 0.5, 2026-12-14. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
 
 ## Sources
 
@@ -37,7 +37,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 | # | File or service | Date of the data | Downloaded | Notes |
 |---|---|---|---|---|
 | D1 | IDEAS WFS, `UnidadesAdministrativas:Concejos`; the boundary of the municipality is saved as `output/boundary.gpkg` in the workspace | the state of the service on the day of download | 2026-12-12 | 78 municipalities, EPSG:25830; the file is not kept in this folder |
-| D2 | not yet | | | |
+| D2 | Geofabrik, extract of Asturias: file `asturias-latest.osm.pbf`, layer `lines` | OpenStreetMap data up to 2026-12-13T21:20:59Z | 2026-12-14 | 36,976,845 bytes; MD5 `621548d1a4e6157a91048d63859c9aab` (as published by Geofabrik); SHA-256 `de3596125e030686ad867f56065e668d8f038eae267aef0a519ce89e519d93f5`; EPSG:4326; kept in `data/` of the workspace, not in this folder |
 | D3 | CNIG Download Centre, BTN theme "Energia": file `BTN_T_energia.gpkg`, layer `btn0710l_lin_elec` | release of 26 June 2026 | 2026-12-14 | 18,505 lines for all Spain, EPSG:4258; SHA-256 of the file `824c81f55f50b2e641bf99916d154809cf638b0e9f98a0092695ca5e681b0fc3`; kept in `data/` of the workspace, not in this folder |
 | D3b | not yet | | | |
 | D4 | not yet | | | |
