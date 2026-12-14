@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### 14 December 2026
+- Data register: version 0.6. Licence of the IDEAS 1:5000 power lines (D3b) confirmed from the service itself before any download; attribution added; the limit of 1,000 features per request of the service recorded as a condition of reading it.
 - Data register: version 0.5. OpenStreetMap (D2): the Geofabrik extract of Asturias downloaded on 14 December 2026, data up to 13 December 2026, 21:20:59 UTC, with its checksums.
 - Data register: version 0.4. BTN power lines (D3) downloaded from the CNIG Download Centre on 14 December 2026: theme "Energia", release of 26 June 2026; the attribution now carries the year of the data.
 - Specification: the licence of the code reads GPL-2.0-or-later, as decided on 13 December 2026.
