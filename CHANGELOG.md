@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 15 December 2026
+- Data register: version 0.8. IDEAS 1:5000 power lines (D3b) read from the WFS service on 14 December 2026 by the rectangle of the 1 km zone around Lena: 609 features in the rectangle, 381 inside the zone.
+
 ### 14 December 2026
 - Data register: version 0.7. Attribution of the IDEAS sources (D1, D3b) rewritten to the wording that the IDEAS terms of use ask for, "Origen de los datos: Administración del Principado de Asturias"; the terms give no formula with a product name, the earlier lines followed one by mistake. The municipal boundaries also name the Instituto Geográfico Nacional, the holder stated in the description of that layer.
 - Assumptions: version 0.4. A7 no longer speaks of "vehicles over 3,500 kg": in article 48.1.a of the Reglamento General de Circulación that threshold concerns motorhomes; lorries have the limits of their column whatever their mass. The speeds in `config/road_speeds.csv` do not change.
