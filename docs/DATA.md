@@ -1,6 +1,6 @@
 # Data register
 
-Version 0.8, 2026-12-15. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
+Version 0.9, 2026-12-15. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
 
 ## Sources
 
@@ -18,7 +18,7 @@ Version 0.8, 2026-12-15. Every source the tool reads: what it is, where it is of
 
 Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 
-- D1: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)`, linked to [asturias.es](https://www.asturias.es/); for the municipal boundaries we add `límites municipales: Instituto Geográfico Nacional (IGN)`, the holder named in the description of that layer
+- D1: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)`, linked to [asturias.es](https://www.asturias.es/); the service states no date of last update, so `<year>` is the year in which the data were taken; for the municipal boundaries we add `límites municipales: Instituto Geográfico Nacional (IGN)`, the holder named in the description of that layer
 - D2: `© OpenStreetMap contributors`, linked to [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
 - D3: the data as it is: `BTN 2026 CC-BY 4.0 ign.es`; our results: `Obra derivada de BTN 2026 CC-BY 4.0 ign.es`
 - D3b: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)`, linked to [asturias.es](https://www.asturias.es/)
@@ -30,7 +30,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 - **D1, D3, D5.** Any use, commercial included. The attribution is visible next to the data: under a map, an image or a table.
 - **D2.** Attribution on every map and table. A database built from these data and given to others is licensed under the ODbL. Maps and tables can carry any licence; on request, the data behind them are offered.
 - **D4.** Public and commercial use only of information we have transformed. The original files are never redistributed: not in this repository, not on the web, not by any other means. Results are never called "cartografía catastral", "información catastral" or anything that could be confused with them.
-- **D3b.** Licence confirmed for this layer on 14 December 2026, before the first download. As for D1, D3 and D5: any use, with the attribution visible next to the data. The service returns at most 1,000 features per request: the layer is read by the rectangle of the zone, and the number of features received is checked against that limit.
+- **D3b.** Licence confirmed for this layer on 14 December 2026, before the download for the tool; an earlier copy of the layer was used in the prototype run of 29 November 2026 that the registration of the study declares. The service states no date of last update for the layer; the attribution gives the year of the survey flight. As for D1, D3 and D5: any use, with the attribution visible next to the data. The service returns at most 1,000 features per request: the layer is read by the rectangle of the zone, and the number of features received is checked against that limit.
 - **Data received on request.** The tool reads none. The study preregistered on OSF (doi:10.17605/OSF.IO/2CF6X) also uses one dataset released for reuse, the 112 Asturias incidents (SEPA, extraction of 19.11.2026). It is not an input of the tool and never enters this folder; it is kept, with its conditions and attribution, in the data folder of the book that documents the tool.
 
 ## Downloads

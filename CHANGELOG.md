@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### 15 December 2026
+- Data register: version 0.9. D3b: "before the first download" corrected to "before the download for the tool" (an earlier copy was used in the prototype run of 29 November 2026); the IDEAS services state no date of last update, and the register says so.
+- Checks: a dated clarification of the opening sentence (data downloaded before 19 November 2026 for another project and for the trial run).
 - Data register: version 0.8. IDEAS 1:5000 power lines (D3b) read from the WFS service on 14 December 2026 by the rectangle of the 1 km zone around Lena: 609 features in the rectangle, 381 inside the zone.
 
 ### 14 December 2026
