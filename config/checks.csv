@@ -1,0 +1,8 @@
+check,parameter,value,unit,reason
+distances,buildings_per_band,20,buildings,our choice: 100 buildings in all give the share in the right band to about 6 percentage points either way (95 %) when the share is near 90 %
+distances,min_correct,90,buildings out of 100,our choice: at most one building in ten in another band
+dwellings,max_difference,10,percent,our choice: the cadastre and the census count dwellings differently; a larger difference must be explained
+travel_time,pairs,30,station-building pairs,our choice
+travel_time,max_ratio,10,times,the rule names a time of a different order of magnitude
+robustness,top_sections,20,line sections,our choice
+robustness,min_kept,10,line sections,our choice: at least half of the top sections stay

@@ -1,6 +1,6 @@
 # LineReach: specification
 
-Version 0.1 (draft), 29 November 2026; section 8 updated on 4 December 2026, section 3 on 6 December 2026, section 8 (licence) on 14 December 2026, section 9 on 14 December 2026. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
+Version 0.6, 16 December 2026 (version 0.1: 29 November 2026). What changed in each version is recorded in `CHANGELOG.md`. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
 
 ## 1. The question
 
@@ -26,17 +26,18 @@ Everything that depends on the place is an input. Nothing in the code is true on
 | Power lines | one or more line layers, with an optional voltage field | OpenStreetMap and BTN (IGN) |
 | Residential buildings | polygon layer with a dwellings field | Cadastre INSPIRE Buildings |
 | Roads | line layer with a road class field | OpenStreetMap regional extract |
-| Fire stations | point layer or CSV with operating hours | the user's table |
+| Fire stations | point layer or CSV with operating hours and the responsible service | the user's table; only stations of the service responsible for the municipality are used, even if a station of a neighbouring region is nearer by road |
 | Sub-areas (optional) | any polygon layer: parishes, census sections, districts | the user's layer |
 | Road speeds | `config/road_speeds.csv` | settings file, each value with its source |
 | Distance bands | `config/distance_bands.csv` | settings file |
 | Urgency matrix | `config/urgency_matrix.csv` | defined when travel times exist |
+| Sample sizes and thresholds of the checks | `config/checks.csv` | settings file, each value with its reason |
 
 Buildings and lines are taken inside the municipality (lines also 1 km around it). Roads and fire stations are taken with a margin around it, 20 km by default, because the nearest station and the fastest road may lie outside.
 
 ## 4. Calculation
 
-1. **Distance.** For each residential building, the distance from its wall to the nearest line, in metres, in a projected CRS (EPSG:25830 for peninsular Spain). When two line sources are given, the distance to the nearest line in either source is used, and the source is recorded.
+1. **Distance.** For each residential building, the distance from its wall to the nearest line, in metres, in a projected CRS: the one in which the region publishes its official data, a setting of the run (EPSG:25830 for Asturias). Every layer is reprojected into it. When two line sources are given, the distance to the nearest line in either source is used, and the source and the voltage class of that line are recorded. The distance is measured to the mapped line, that is, to the axis of the line, not to its outermost conductor (ASSUMPTIONS A2).
 2. **Distance band.** The distance is placed in a band from `distance_bands.csv`. A band includes its lower boundary and excludes its upper one (`from_m <= distance < to_m`), so a building exactly on a boundary falls into the farther band and every building falls into exactly one band; the last band has no upper boundary. Bands, not a regulatory strip, are the basis of comparison (ASSUMPTIONS A1, A3).
 3. **Dwellings.** The number of dwellings of each building, from the buildings layer.
 4. **Travel time.** The time for a fire engine to drive from the nearest station to the building along free roads, by day (all stations) and by night (stations staffed 24 h). It is a lower bound: no call handling, no turnout, no snow, no fallen trees.
@@ -64,7 +65,7 @@ Buildings and lines are taken inside the municipality (lines also 1 km around it
 
 ## 7. Privacy
 
-The building layer stays with whoever runs the tool. Publications carry only totals by territory, and the number is not shown for cells or sub-areas with fewer than 5 buildings.
+The building layer stays with whoever runs the tool. Publications carry only totals by territory: the number of dwellings is not shown for cells or sub-areas with fewer than 5 residential buildings.
 
 ## 8. Platform
 

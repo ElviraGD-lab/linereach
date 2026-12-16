@@ -1,18 +1,29 @@
 # Data register
 
-Version 0.10, 2026-12-16. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
+Version 0.11, 2026-12-16. Every source of the tool and of the study built on it: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The first table lists what the tool itself reads; the second, what only the study and its checks use. The last table is filled in when each source is downloaded.
 
-## Sources
+## Sources the tool reads
 
 | # | Source | What we take | Where it is offered | Licence |
 |---|---|---|---|---|
 | D1 | IDEAS, Principado de Asturias: Unidades Administrativas | municipality boundary; parishes as sub-areas | IDEAS map services | CC BY 4.0 |
-| D2 | OpenStreetMap | overhead power lines (`power=line`, `power=minor_line`); roads (`highway=*`) | regional extract, Geofabrik | ODbL 1.0 |
+| D2 | OpenStreetMap | overhead power lines (`power=line`, `power=minor_line`); roads (`highway=*`), from the same extract and so of the same date | regional extract, Geofabrik | ODbL 1.0 |
 | D3 | BTN, IGN | power lines, entity 0710L | CNIG Download Centre | CC BY 4.0 |
+| D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service: the feed is organised by province, each file holds one municipality | Cadastre INSPIRE licence 1.0, July 2016 |
+| D6 | Fire stations | stations, operating hours and responsible service | our own table, compiled from the list of stations published by SEPA (Servicio de Emergencias del Principado de Asturias) and from the municipal fire services of Oviedo and Gijón; the source and the date it was read are written in each row | ours |
+
+## Sources of the study and its checks
+
+The tool does not read these. They serve the comparison of line maps, the checks in `CHECKS.md` and the preregistered study.
+
+| # | Source | What we take | Where it is offered | Licence |
+|---|---|---|---|---|
 | D3b | IDEAS, Principado de Asturias: power lines of the 1:5000 topographic map of Asturias (MTA05), flight of 2003 | overhead lines | IDEAS, WFS service "Servicios e Instalaciones", layer `Líneas_eléctricas` | CC BY 4.0, as the service itself states (`AccessConstraints` of its WFS capabilities: "CC BY 4.0 Principado de Asturias"; read on 2026-12-14) |
-| D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service, by province | Cadastre INSPIRE licence 1.0, July 2016 |
-| D5 | PNOA orthophoto, IGN | background for the distance check | IGN map service (WMS) | CC BY 4.0 |
-| D6 | Fire stations | stations and their operating hours | our own table | ours |
+| D5 | PNOA orthophoto, IGN | background for the distance check and for the places where the line maps disagree | IGN map service (WMS) | CC BY 4.0 |
+| D7 | INE, Censos de Población y Viviendas 2021 | number of dwellings by municipality, the independent count for the check "Dwellings" | INE website | to be read and recorded before the download |
+| D8 | openrouteservice, HeiGIT | travel times for the check "Travel time" | public API with a personal key | terms of use and request limits to be read and recorded before the first request |
+| D9 | CartoCiudad, IGN | an independent road network, for a sample check of road classes and connections | CNIG Download Centre | to be read and recorded before the download |
+| D10 | Mapa Forestal de España, MITECO | forest cover, for the share of each route that runs through forest (descriptive) | MITECO download service | to be read and recorded before the download |
 
 ## Attribution
 
@@ -30,7 +41,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 - **D1, D3, D5.** Any use, commercial included. The attribution is visible next to the data: under a map, an image or a table.
 - **D2.** Attribution on every map and table. A database built from these data and given to others is licensed under the ODbL. Maps and tables can carry any licence; on request, the data behind them are offered.
 - **D4.** Public and commercial use only of information we have transformed. The original files are never redistributed: not in this repository, not on the web, not by any other means. Results are never called "cartografía catastral", "información catastral" or anything that could be confused with them.
-- **D3b.** Licence confirmed for this layer on 14 December 2026, which was the first download of this layer: the prototype run of 29 November 2026 asked the service for it, the layer did not load, and the run had no IDEAS line (log of that run: "ideas valid False", 0 features). The service states no date of last update for the layer; the attribution gives the year of the survey flight. As for D1, D3 and D5: any use, with the attribution visible next to the data. The service returns at most 1,000 features per request: the layer is read by the rectangle of the zone, and the number of features received is checked against that limit.
+- **D3b.** Licence confirmed for this layer on 14 December 2026, which was the first download of this layer: the prototype run of 29 November 2026 asked the service for it, the layer did not load, and the run had no IDEAS line (log of that run: "ideas valid False", 0 features). The service states no date of last update for the layer; the attribution gives the year of the survey flight. As for D1, D3 and D5: any use, with the attribution visible next to the data. The service returns at most 1,000 features per request: the layer is read by the rectangle of the zone, and the number of features received is checked against that limit; where an area holds more, the layer is read with WFS paging (`pagingEnabled`, `pageSize` in the layer address) and the check stays as a safeguard.
 - **Data received on request.** The tool reads none. The study preregistered on OSF (doi:10.17605/OSF.IO/2CF6X) also uses one dataset released for reuse, the 112 Asturias incidents (SEPA, extraction of 19.11.2026). It is not an input of the tool and never enters this folder; it is kept, with its conditions and attribution, in the data folder of the book that documents the tool.
 
 ## Downloads
@@ -44,3 +55,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 | D4 | not yet | | | |
 | D5 | not yet | | | |
 | D6 | not yet | | | |
+| D7 | not yet | | | |
+| D8 | not yet | | | |
+| D9 | not yet | | | |
+| D10 | not yet | | | |
