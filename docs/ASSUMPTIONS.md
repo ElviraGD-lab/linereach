@@ -1,6 +1,6 @@
 # Assumptions
 
-Version 0.5, 2026-12-16. Every simplification is recorded here with its reason, the direction in which it biases the result, and the check that can reveal it.
+Version 0.6, 2026-12-16. Every simplification is recorded here with its reason, the direction in which it biases the result, and the check that can reveal it.
 
 ## A1. The regulatory distance is context, not the basis of comparison
 
@@ -22,7 +22,7 @@ Open data gives one line per route, close to its axis. The conductors hang on cr
 
 ## A3. A mapped line is a few metres off its real position
 
-BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. OpenStreetMap states no accuracy. Compared in Lena on 15 December 2026, inside the 1 km zone, with a point every 5 m of line: 83.0 % of the length of the BTN lines has an OpenStreetMap line within 5 m and 86.9 % within 10 m; 80.2 % and 84.4 % of the OpenStreetMap length has a BTN line that near. Each map has lines that the other lacks: 29 km of BTN and 36 km of OpenStreetMap have no line of the other map within 10 m.
+BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. OpenStreetMap states no accuracy. Compared in Lena on 15 December 2026, inside the 1 km zone, with a point every 5 m of line: 83.0 % of the length of the BTN lines has an OpenStreetMap line within 5 m and 86.9 % within 10 m; 80.2 % and 84.4 % of the OpenStreetMap length has a BTN line that near. Each map has lines that the other lacks: 29 km of BTN and 36 km of OpenStreetMap have no line of the other map within 10 m. Lena is exploratory in the registered plan of the study (section 10); these figures are not a confirmatory result.
 
 **Decision.** Both sources are used and the nearest line of either counts; the first band is 0–10 m, twice the maximum BTN error; the completeness map (output 5) shows where the sources disagree.
 

@@ -1,6 +1,6 @@
 # Data register
 
-Version 0.9, 2026-12-15. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
+Version 0.10, 2026-12-16. Every source the tool reads: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The last table is filled in when each source is downloaded.
 
 ## Sources
 
@@ -30,7 +30,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 - **D1, D3, D5.** Any use, commercial included. The attribution is visible next to the data: under a map, an image or a table.
 - **D2.** Attribution on every map and table. A database built from these data and given to others is licensed under the ODbL. Maps and tables can carry any licence; on request, the data behind them are offered.
 - **D4.** Public and commercial use only of information we have transformed. The original files are never redistributed: not in this repository, not on the web, not by any other means. Results are never called "cartografía catastral", "información catastral" or anything that could be confused with them.
-- **D3b.** Licence confirmed for this layer on 14 December 2026, before the download for the tool; an earlier copy of the layer was used in the prototype run of 29 November 2026 that the registration of the study declares. The service states no date of last update for the layer; the attribution gives the year of the survey flight. As for D1, D3 and D5: any use, with the attribution visible next to the data. The service returns at most 1,000 features per request: the layer is read by the rectangle of the zone, and the number of features received is checked against that limit.
+- **D3b.** Licence confirmed for this layer on 14 December 2026, which was the first download of this layer: the prototype run of 29 November 2026 asked the service for it, the layer did not load, and the run had no IDEAS line (log of that run: "ideas valid False", 0 features). The service states no date of last update for the layer; the attribution gives the year of the survey flight. As for D1, D3 and D5: any use, with the attribution visible next to the data. The service returns at most 1,000 features per request: the layer is read by the rectangle of the zone, and the number of features received is checked against that limit.
 - **Data received on request.** The tool reads none. The study preregistered on OSF (doi:10.17605/OSF.IO/2CF6X) also uses one dataset released for reuse, the 112 Asturias incidents (SEPA, extraction of 19.11.2026). It is not an input of the tool and never enters this folder; it is kept, with its conditions and attribution, in the data folder of the book that documents the tool.
 
 ## Downloads
