@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 16 December 2026
+- Assumptions: version 0.5. A3 now carries the measured agreement of BTN and OpenStreetMap in Lena (calculated on 15 December 2026, inside the 1 km zone, a point every 5 m, tolerances 5 m and 10 m, both directions): 83.0 % and 86.9 % of the BTN length has an OpenStreetMap line that near; 80.2 % and 84.4 % of the OpenStreetMap length has a BTN line that near; 29 km of BTN and 36 km of OpenStreetMap have no line of the other map within 10 m. Lena is the exploratory municipality of the registered plan; the figures are not a confirmatory result.
+
 ### 15 December 2026
 - Data register: version 0.9. D3b: "before the first download" corrected to "before the download for the tool" (an earlier copy was used in the prototype run of 29 November 2026); the IDEAS services state no date of last update, and the register says so.
 - Checks: a dated clarification of the opening sentence (data downloaded before 19 November 2026 for another project and for the trial run).
