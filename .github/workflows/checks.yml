@@ -1,0 +1,20 @@
+name: Repository checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Same scripts as the local git hooks, run on every tracked file and on the last commit message.
+      - name: Repository checks
+        run: |
+          sh .githooks/pre-commit --all
+          python3 .githooks/guard.py --log HEAD
