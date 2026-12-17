@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 17 December 2026
+- OSF log: the log of the preregistered study is published as `docs/OSF-LOG.md` (entries from 13 December 2026); README and CHECKS link to it.
+- Checks: a dated correction of the entry of 16 December 2026 on what was processed before the sample sizes were fixed.
+
 ### 16 December 2026
 - Specification: version 0.6, one number for the whole file instead of a list of updated sections. Section 4: the projected CRS is the one in which the region publishes its official data, a setting of the run (EPSG:25830 for Asturias); "EPSG:25830 for peninsular Spain" was wrong, mainland Spain spans UTM zones 29, 30 and 31. The voltage class of the nearest line is recorded with the distance, and the distance is stated to be measured to the axis of the line. Section 3: fire stations of the responsible service only; sample sizes of the checks as a settings file. Section 7: the threshold of 5 is counted in residential buildings, and what is hidden is the number of dwellings.
 - Assumptions: version 0.7. A2: the effect for 220 and 400 kV lines is named and results are reported by voltage class. A3: the BTN accuracy is stated for clearly identifiable points, as the specification measures it; lines under forest may be less accurate and may have gaps; the maps differ in date and are not independent; the check of the two sources is described as done, and its repetition by voltage class with an edge margin is added. A4: substation conductors (`line=busbar`, `line=bay`) excluded; the maps differ in the part of the network they hold. A6: stations of the responsible service only, the 20 km margin checked with 30 km, unreached buildings listed. A7: `maxspeed` lower than the class limit is used; the understatement is uneven and compresses the difference between near and remote buildings.
