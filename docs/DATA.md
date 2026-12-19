@@ -1,6 +1,6 @@
 # Data register
 
-Version 0.11, 2026-12-16. Every source of the tool and of the study built on it: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The first table lists what the tool itself reads; the second, what only the study and its checks use. The last table is filled in when each source is downloaded.
+Version 0.12, 2026-12-19. Every source of the tool and of the study built on it: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The first table lists what the tool itself reads; the second, what only the study and its checks use. The last table is filled in when each source is downloaded.
 
 ## Sources the tool reads
 
@@ -33,7 +33,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 - D2: `© OpenStreetMap contributors`, linked to [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
 - D3: the data as it is: `BTN 2026 CC-BY 4.0 ign.es`; our results: `Obra derivada de BTN 2026 CC-BY 4.0 ign.es`
 - D3b: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)`, linked to [asturias.es](https://www.asturias.es/)
-- D4: not required by the licence; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, <date>`
+- D4: not required by the licence; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21`
 - D5: the formula from the service description: `CC BY 4.0 scne.es`
 
 ## Conditions
@@ -52,7 +52,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 | D2 | Geofabrik, extract of Asturias: file `asturias-latest.osm.pbf`, layer `lines` | OpenStreetMap data up to 2026-12-13T21:20:59Z | 2026-12-14 | 36,976,845 bytes; MD5 `621548d1a4e6157a91048d63859c9aab` (as published by Geofabrik); SHA-256 `de3596125e030686ad867f56065e668d8f038eae267aef0a519ce89e519d93f5`; EPSG:4326; kept in `data/` of the workspace, not in this folder |
 | D3 | CNIG Download Centre, BTN theme "Energia": file `BTN_T_energia.gpkg`, layer `btn0710l_lin_elec` | release of 26 June 2026 | 2026-12-14 | 18,505 lines for all Spain, EPSG:4258; SHA-256 of the file `824c81f55f50b2e641bf99916d154809cf638b0e9f98a0092695ca5e681b0fc3`; kept in `data/` of the workspace, not in this folder |
 | D3b | IDEAS WFS, `ServiciosInstalaciones:Líneas_eléctricas`, read by the rectangle of the 1 km zone | flight of 2003 | 2026-12-14 | 609 features in the rectangle, 381 inside the zone, EPSG:25830; the result is kept in `output/lines.gpkg` of the workspace, not in this folder |
-| D4 | not yet | | | |
+| D4 | Catastro INSPIRE download service, ATOM feed of province 33: file `A.ES.SDGC.BU.33033.zip`, layer `building` | release of 21 August 2026 | 2026-12-19 | 5,155 buildings, of which 4,183 residential, EPSG:25830; SHA-256 `dbe62c85a8263a498dbbb9633997303392096f203767df4f2f5676b3fd4239ae`; opened inside the ZIP, never unpacked; kept in `data/` of the workspace, not in this folder |
 | D5 | not yet | | | |
 | D6 | not yet | | | |
 | D7 | not yet | | | |

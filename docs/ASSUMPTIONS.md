@@ -1,6 +1,6 @@
 # Assumptions
 
-Version 0.7, 2026-12-16. Every simplification is recorded here with its reason, the direction in which it biases the result, and the check that can reveal it.
+Version 0.8, 2026-12-19. Every simplification is recorded here with its reason, the direction in which it biases the result, and the check that can reveal it.
 
 ## A1. The regulatory distance is context, not the basis of comparison
 
@@ -63,3 +63,13 @@ Where an OpenStreetMap way carries `maxspeed` lower than the limit of its class,
 **Effect.** Travel time is **understated** wherever the engine drives below the limit, and not evenly: on the autovía the engine drives close to the limit, on narrow mountain roads far below it. The time to the most remote buildings is therefore understated most, and the difference between buildings near help and far from it is compressed. Two exceptions: priority vehicles in an emergency may exceed the limits (RGC article 68), and a paved `track` is counted at the unpaved limit of 30 km/h. There the time may be overstated.
 
 **Check.** Robustness: recalculation with other speeds, lower and higher.
+
+## A8. Buildings belong to the municipality the cadastre assigns them to; the boundary is not exact
+
+The description of the boundary layer (IDEAS, Unidades Administrativas, layer Concejos; geometry of the Instituto Geográfico Nacional) says that the geometry of the boundary lines has, at best, the precision of scale 1:25,000, except where a line has been set out on the ground, and that some lines or stretches may be provisional.
+
+**Decision.** Buildings are taken from the cadastre file of the municipality: the cadastre publishes one file per municipality, so every building belongs to exactly one municipality. The boundary is used to take the lines (with 1 km around it) and to check the buildings.
+
+**Effect.** No building is lost or counted twice between municipalities. Lengths of line reported "inside the boundary" carry the imprecision of the boundary. In Lena, 4 of 4,183 residential buildings (5 dwellings) are not inside the boundary: two cross it, one lies 8.4 m and one 148.1 m beyond it. The last distance is more than the stated precision explains; we do not know why.
+
+**Check.** The number of residential buildings not inside the boundary, printed by the buildings script and stated in the run report.
