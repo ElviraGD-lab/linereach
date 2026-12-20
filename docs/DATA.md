@@ -1,6 +1,6 @@
 # Data register
 
-Version 0.13, 2026-12-19. Every source of the tool and of the study built on it: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The first table lists what the tool itself reads; the second, what only the study and its checks use. The last table is filled in when each source is downloaded.
+Version 0.14, 2026-12-20. Every source of the tool and of the study built on it: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The first table lists what the tool itself reads; the second, what only the study and its checks use. The last table is filled in when each source is downloaded.
 
 ## Sources the tool reads
 
@@ -9,7 +9,7 @@ Version 0.13, 2026-12-19. Every source of the tool and of the study built on it:
 | D1 | IDEAS, Principado de Asturias: Unidades Administrativas | municipality boundary; parishes as sub-areas | IDEAS map services | CC BY 4.0 |
 | D2 | OpenStreetMap | overhead power lines (`power=line`, `power=minor_line`); roads (`highway=*`), from the same extract and so of the same date | regional extract, Geofabrik | ODbL 1.0 |
 | D3 | BTN, IGN | power lines, entity 0710L | CNIG Download Centre | CC BY 4.0 |
-| D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service: the feed is organised by province, each file holds one municipality | Cadastre INSPIRE licence 1.0, July 2016 |
+| D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service: the feeds are organised by territorial office of the cadastre (Asturias: offices 33 and 52), each file holds one municipality | Cadastre INSPIRE licence 1.0, July 2016 |
 | D6 | Fire stations | stations, operating hours and responsible service | our own table, compiled from the list of stations published by SEPA (Servicio de Emergencias del Principado de Asturias) and from the municipal fire services of Oviedo and Gijón; the source and the date it was read are written in each row | ours |
 
 ## Sources of the study and its checks
@@ -33,7 +33,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 - D2: `© OpenStreetMap contributors`, linked to [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
 - D3: the data as it is: `BTN 2026 CC-BY 4.0 ign.es`; our results: `Obra derivada de BTN 2026 CC-BY 4.0 ign.es`
 - D3b: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)`, linked to [asturias.es](https://www.asturias.es/)
-- D4: not required by the licence; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21`
+- D4: the licence itself requires none; the ATOM feed states that the D. G. of the Cadastre is to be mentioned as author and owner of the information; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21`. The cadastre publishes its feeds by territorial office: Asturias has two, 33 (Oviedo, 73 municipalities) and 52 (Gijón: Carreño, Colunga, Gijón, Gozón, Villaviciosa); municipality codes in the feeds are not always INE codes (Oviedo is `33900`).
 - D5: the formula from the service description: `CC BY 4.0 scne.es`
 
 ## Conditions
