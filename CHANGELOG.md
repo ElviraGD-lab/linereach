@@ -2,10 +2,6 @@
 
 ## Unreleased
 
-### 20 December 2026
-- OSF log: a correction of the entry of 19 December 2026 (section 10 names no figures, it declares the cadastre counts of Lena as known to the author); a note on the totals check (row outside every sub-area, one sub-area per building).
-- Data register: version 0.14. D4: the attribution condition of the cadastre ATOM feed; the two territorial offices of Asturias (33 and 52) and municipality codes that are not INE codes.
-
 ### 17 December 2026
 - OSF log: the log of the preregistered study is published as `docs/OSF-LOG.md` (entries from 13 December 2026); README and CHECKS link to it.
 - Checks: a dated correction of the entry of 16 December 2026 on what was processed before the sample sizes were fixed.
