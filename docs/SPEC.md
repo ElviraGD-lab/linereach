@@ -1,6 +1,6 @@
 # LineReach: specification
 
-Version 0.6, 16 December 2026 (version 0.1: 29 November 2026). What changed in each version is recorded in `CHANGELOG.md`. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
+Version 0.7, 20 December 2026 (version 0.1: 29 November 2026). What changed in each version is recorded in `CHANGELOG.md`. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
 
 ## 1. The question
 
@@ -65,7 +65,7 @@ Buildings and lines are taken inside the municipality (lines also 1 km around it
 
 ## 7. Privacy
 
-The building layer stays with whoever runs the tool. Publications carry only totals by territory: the number of dwellings is not shown for cells or sub-areas with fewer than 5 residential buildings.
+The building layer stays with whoever runs the tool. Publications carry only totals by territory: the number of dwellings is not shown for cells or sub-areas with fewer than 5 residential buildings. If a table is published together with its totals, more cells are hidden: while a row or a column has exactly one hidden cell, the shown cell with the fewest buildings in it is hidden too, so that no hidden number can be found by subtraction.
 
 ## 8. Platform
 

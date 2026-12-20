@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 20 December 2026
+- Specification: version 0.7. Section 7: if a table is published together with its totals, more cells are hidden, so that no hidden number can be found by subtraction.
+- OSF log: a note on this rule (section 15 of the plan).
+
 ### 17 December 2026
 - OSF log: the log of the preregistered study is published as `docs/OSF-LOG.md` (entries from 13 December 2026); README and CHECKS link to it.
 - Checks: a dated correction of the entry of 16 December 2026 on what was processed before the sample sizes were fixed.
