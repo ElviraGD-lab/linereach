@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 22 December 2026
+- Checks: the seed of the distance sample (20261222) added to `config/checks.csv`; a dated entry in `CHECKS.md` fixes, before the draw, how the sample is drawn and how each building is judged on the orthophoto.
+- Data register: version 0.14. D5, the PNOA orthophoto, recorded as used: viewed through the IGN map service on 22 December 2026, not downloaded; at the centre of Lena, flight of 2023-09, 0.25 m.
+- OSF log: a decision entry on the same rule (section 9 of the plan).
+
 ### 20 December 2026
 - Specification: version 0.7. Section 7: if a table is published together with its totals, more cells are hidden, so that no hidden number can be found by subtraction.
 - OSF log: a note on this rule (section 15 of the plan).

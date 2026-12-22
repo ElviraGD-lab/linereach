@@ -6,3 +6,4 @@ travel_time,pairs,30,station-building pairs,our choice
 travel_time,max_ratio,10,times,the rule names a time of a different order of magnitude
 robustness,top_sections,20,line sections,our choice
 robustness,min_kept,10,line sections,our choice: at least half of the top sections stay
+distances,seed,20261222,number,our choice: the date on which the sample is drawn; recorded and published before the draw
