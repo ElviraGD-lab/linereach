@@ -2,7 +2,12 @@
 
 ## Unreleased
 
+## 0.1, 23 December 2026
+
+The first version. It is not a release: the first release, with a DOI, is planned for 1.0. For one municipality (Lena, the exploratory municipality of the study) it gives the distance from every residential building to the nearest line of BTN and OpenStreetMap, the distance band, the table by sub-area with small cells hidden, and the completeness map of the line data: outputs 1 (without travel time), 3 and 5 of the specification. The code is the scripts of chapters 5 and 6 of the book `field-to-code-pyqgis`, published with its lessons. The distance check reproduced the calculation and failed by the preregistered threshold because the open line maps are incomplete (`docs/OSF-LOG.md`, 23 December 2026).
+
 ### 23 December 2026
+- Completeness map of the line data (output 5): the lines of BTN, OpenStreetMap and IDEAS cut into pieces of 10 m; each piece inside the municipality is marked with the number of maps that hold a line within 10 m of its middle. In Lena, only on one map: BTN 10.5 km (5.2 %), OpenStreetMap 18.0 km (8.8 %), IDEAS 47.1 km (20.8 %). A line that is on none of the maps cannot appear on it.
 - Distance check, Lena (exploratory): the calculation reproduced; 70 of 100 buildings confirmed against BTN (threshold 90), 74 of 100 against the band computed by the tool. The open line maps are incomplete: the line seen on the orthophoto is missing from at least one map for 47 of 100 buildings, from all three for 3. OSF log: a note with the result.
 - Specification: version 0.8. Power lines: the user can give the network operator's own line data instead of the open maps or with them.
 - Checks: a dated entry on how the distance check was carried out: five fixed outcomes per building; blind; only lines on metal pylons recorded, lines on wooden poles inside villages and towns not.
