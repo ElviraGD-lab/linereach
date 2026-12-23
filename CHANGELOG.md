@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### 23 December 2026
+- Distance check, Lena (exploratory): the calculation reproduced; 70 of 100 buildings confirmed against BTN (threshold 90), 74 of 100 against the band computed by the tool. The open line maps are incomplete: the line seen on the orthophoto is missing from at least one map for 47 of 100 buildings, from all three for 3. OSF log: a note with the result.
+- Specification: version 0.8. Power lines: the user can give the network operator's own line data instead of the open maps or with them.
 - Checks: a dated entry on how the distance check was carried out: five fixed outcomes per building; blind; only lines on metal pylons recorded, lines on wooden poles inside villages and towns not.
 - OSF log: a deviation (section 9) and a note with the observations made during the check, to be verified.
 - Data register: version 0.15. D5: the orthophoto also saved locally around the buildings of the sample.

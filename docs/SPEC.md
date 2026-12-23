@@ -1,6 +1,6 @@
 # LineReach: specification
 
-Version 0.7, 20 December 2026 (version 0.1: 29 November 2026). What changed in each version is recorded in `CHANGELOG.md`. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
+Version 0.8, 23 December 2026 (version 0.1: 29 November 2026). What changed in each version is recorded in `CHANGELOG.md`. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
 
 ## 1. The question
 
@@ -23,7 +23,7 @@ Everything that depends on the place is an input. Nothing in the code is true on
 | Input | Form | Default source in Spain |
 |---|---|---|
 | Municipality boundary | polygon layer | regional or national boundary service |
-| Power lines | one or more line layers, with an optional voltage field | OpenStreetMap and BTN (IGN) |
+| Power lines | one or more line layers, with an optional voltage field; the open maps are incomplete (distance check of 23 December 2026, `CHECKS.md`), so the user can give the network operator's own line data instead of them or with them | OpenStreetMap and BTN (IGN) |
 | Residential buildings | polygon layer with a dwellings field | Cadastre INSPIRE Buildings |
 | Roads | line layer with a road class field | OpenStreetMap regional extract |
 | Fire stations | point layer or CSV with operating hours and the responsible service | the user's table; only stations of the service responsible for the municipality are used, even if a station of a neighbouring region is nearer by road |
