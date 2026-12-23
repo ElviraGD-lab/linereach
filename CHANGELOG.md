@@ -7,6 +7,7 @@
 - OSF log: a deviation (section 9) and a note with the observations made during the check, to be verified.
 - Data register: version 0.15. D5: the orthophoto also saved locally around the buildings of the sample.
 - Checks: how measured and computed distances are compared, fixed before they are joined: main comparison with BTN, second with all three maps; an OSF log decision on the same.
+- Checks: a dated correction: the second comparison uses the band computed by the tool from BTN and OpenStreetMap, not from three maps.
 
 ### 22 December 2026
 - Checks: the seed of the distance sample (20261222) added to `config/checks.csv`; a dated entry in `CHECKS.md` fixes, before the draw, how the sample is drawn and how each building is judged on the orthophoto.
