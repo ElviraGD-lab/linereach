@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 23 December 2026
+- The core in plain Python, with no QGIS imports, is published as `linereach_core.py`: distance bands, voltage parsing and classes, the regulatory strip (for reference only, assumption A1), hidden cells of a table, minutes on a road segment. Version 0.2 begins.
+- First tests of the core, `tests/test_core.py` (Python `unittest`, 9 tests): the bands file, band boundaries, a negative distance, counts by band, two circuits on one line, a voltage tag that is not a number, voltage classes, hidden cells in a two-by-two table, minutes on a segment.
+
 ## 0.1, 23 December 2026
 
 The first version. It is not a release: the first release, with a DOI, is planned for 1.0. For one municipality (Lena, the exploratory municipality of the study) it gives the distance from every residential building to the nearest line of BTN and OpenStreetMap, the distance band, the table by sub-area with small cells hidden, and the completeness map of the line data: outputs 1 (without travel time), 3 and 5 of the specification. The code is the scripts of chapters 5 and 6 of the book `field-to-code-pyqgis`, published with its lessons. The distance check reproduced the calculation and failed by the preregistered threshold because the open line maps are incomplete (`docs/OSF-LOG.md`, 23 December 2026).

@@ -16,6 +16,11 @@ LineReach is a QGIS tool for QGIS 3.44 and 4.x. For one municipality it finds th
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): the versions on the way to 1.0.
 - [`CHANGELOG.md`](CHANGELOG.md): what changed and when.
 
+## Code
+
+- [`linereach_core.py`](linereach_core.py): the core, the rules and calculations that need no map. Plain Python with no QGIS imports.
+- [`tests/test_core.py`](tests/test_core.py): tests of the core. From this folder, with the Python of QGIS: `python -m unittest discover -s tests -v`.
+
 ## How it is being built
 
 The tool is built step by step in the open book *From Field to Code: PyQGIS from Scratch*:
