@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 23 December 2026
+- Checks: a dated entry on how the distance check was carried out: five fixed outcomes per building; blind; only lines on metal pylons recorded, lines on wooden poles inside villages and towns not.
+- OSF log: a deviation (section 9) and a note with the observations made during the check, to be verified.
+- Data register: version 0.15. D5: the orthophoto also saved locally around the buildings of the sample.
+
 ### 22 December 2026
 - Checks: the seed of the distance sample (20261222) added to `config/checks.csv`; a dated entry in `CHECKS.md` fixes, before the draw, how the sample is drawn and how each building is judged on the orthophoto.
 - Data register: version 0.14. D5, the PNOA orthophoto, recorded as used: viewed through the IGN map service on 22 December 2026, not downloaded; at the centre of Lena, flight of 2023-09, 0.25 m.
