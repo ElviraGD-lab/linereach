@@ -98,6 +98,23 @@ def voltage_class(voltage_kv: float) -> str | None:
         return None
 
 
+def class_of_tag(voltage_tag: str | None) -> str:
+    """BTN voltage class of an OpenStreetMap 'voltage' tag, or why there is none.
+
+    "no tag" when the tag is empty, "unreadable" when a part is not a whole number of volts,
+    "other" when the voltage fits no BTN class.
+    """
+    if not voltage_tag:
+        return "no tag"
+    try:
+        code = voltage_class(parse_voltage(voltage_tag))
+    except ValueError:
+        return "unreadable"
+    if code is None:
+        return "other"
+    return code
+
+
 def to_number(text: str, where: str) -> float | None:
     """A number read from a settings file; None if the cell is empty.
 

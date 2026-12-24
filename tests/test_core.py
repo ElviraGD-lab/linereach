@@ -47,6 +47,11 @@ class TestVoltage(unittest.TestCase):
         expected = ["01", "02", "03", "04", None]
         self.assertEqual([core.voltage_class(v) for v in voltages], expected)
 
+    def test_class_of_tag(self):
+        tags = [None, "", "30 kV", "300000", "132000", "30000;12000"]
+        expected = ["no tag", "no tag", "unreadable", "other", "02", "01"]
+        self.assertEqual([core.class_of_tag(t) for t in tags], expected)
+
 
 class TestTableAndTime(unittest.TestCase):
 
