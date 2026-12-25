@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 25 December 2026 (evening)
+- Run report (output 6): every run of "Distance to power lines" writes a text file with the tool version (`0.2.dev0`, as PEP 440 writes the work towards 0.2), the full id of the algorithm, the time of the run with its time zone, the versions of QGIS and Python, the user's note on the area and the dates of the data, the CRS of the run, every input layer with its number of features, file name and SHA-256 of the file, the bands file with its SHA-256, and the result by band. Only file names are written, not paths. New parameters: NOTE (optional text) and REPORT (output text file). Checked on Lena: the SHA-256 sums agree with `shasum -a 256`; a second run on the same files differs only in the time of the run.
+
 ### 25 December 2026
 - The Processing algorithm "Distance to power lines", `linereach_algorithm.py`, with the LineReach group of the Processing Toolbox. Parameters: the residential buildings, one or more power line layers (the open maps, the network operator's own data, or both) and the projected CRS of the run. For every building it gives the distance in metres to the nearest line of any of the layers, the name of that layer and the distance band from `config/distance_bands.csv` (output 1, without travel time). Progress, cancel and a summary in the log; a clear error for a CRS in degrees or no line layer. Checked on Lena: on all 4183 residential buildings the same distances (within the centimetre rounding of the distance script) and the same bands as the scripts of version 0.1.
 
