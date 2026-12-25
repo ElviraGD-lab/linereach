@@ -4,7 +4,7 @@ Homes within reach of overhead power lines, and how long help takes to reach the
 
 LineReach is a QGIS tool for QGIS 3.44 and 4.x. For one municipality it finds the residential buildings that stand close to overhead power lines, counts the dwellings in them, and estimates how long a fire engine needs to drive there from the nearest station. It reports the result for three kinds of user: by building, by line section, and by territory.
 
-> Status: in development (December 2026). The specification and the settings files are written; the first data sources are downloaded and recorded in `docs/DATA.md`. Version 0.1 is complete (23 December 2026, `CHANGELOG.md`); there is no release yet.
+> Status: in development (December 2026). Version 0.2 is complete (25 December 2026, `CHANGELOG.md`): the distance and band of every residential building as one Processing algorithm with a run report, in QGIS 3.44 and 4.x. Travel time, urgency, line sections and the grid follow in versions 0.3 and 0.4; there is no release yet.
 
 ## Documents
 
