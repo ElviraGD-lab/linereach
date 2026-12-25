@@ -20,6 +20,7 @@ LineReach is a QGIS tool for QGIS 3.44 and 4.x. For one municipality it finds th
 
 - [`linereach_core.py`](linereach_core.py): the core, the rules and calculations that need no map. Plain Python with no QGIS imports.
 - [`linereach_qgis.py`](linereach_qgis.py): the QGIS layer, the functions that work with QGIS layers and geometry.
+- [`linereach_algorithm.py`](linereach_algorithm.py): the Processing algorithm "Distance to power lines" and the LineReach group of the Processing Toolbox.
 - [`tests/test_core.py`](tests/test_core.py): tests of the core. From this folder, with the Python of QGIS: `python -m unittest discover -s tests -v`.
 
 ## How it is being built

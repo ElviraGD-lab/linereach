@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 25 December 2026
+- The Processing algorithm "Distance to power lines", `linereach_algorithm.py`, with the LineReach group of the Processing Toolbox. Parameters: the residential buildings, one or more power line layers (the open maps, the network operator's own data, or both) and the projected CRS of the run. For every building it gives the distance in metres to the nearest line of any of the layers, the name of that layer and the distance band from `config/distance_bands.csv` (output 1, without travel time). Progress, cancel and a summary in the log; a clear error for a CRS in degrees or no line layer. Checked on Lena: on all 4183 residential buildings the same distances (within the centimetre rounding of the distance script) and the same bands as the scripts of version 0.1.
+
 ### 24 December 2026
 - The QGIS layer gets its own module, `linereach_qgis.py`: `find_by_code` (one feature of a layer by its code) and `nearest_line` (distance to the nearest line and its id), moved from the lesson scripts without changes. Checked on Lena: on all 4183 residential buildings the distance agrees with the field written by the distance script within its rounding to the centimetre.
 - Core: `class_of_tag`, the BTN voltage class of an OpenStreetMap voltage tag, moved into the core from the distance script; a test for it (10 tests). Checked on Lena: the same class for all 1939 buildings whose nearest line is from OpenStreetMap.
