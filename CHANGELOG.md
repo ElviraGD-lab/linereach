@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.2, 25 December 2026
+
+The second version. It is not a release: the first release, with a DOI, is planned for 1.0. The core in plain Python with tests; the calculation of distance and band as one Processing algorithm, "Distance to power lines", with any number of line layers (the open maps, the network operator's data or both), settings in files and a run report (output 6). The same module runs unchanged in QGIS 3.44.16 and 4.4.0; checked on Lena: on all 4183 residential buildings the distance, the band and the line source are identical in both, and the two run reports differ only in the time of the run and the version of QGIS.
+
+### 25 December 2026 (late)
+- `TOOL_VERSION` is "0.2". Run in QGIS 3.44.16 (Qt 5) and 4.4.0 (Qt 6) on Lena with the same input files: identical results for every building.
 
 ### 25 December 2026 (evening)
 - Run report (output 6): every run of "Distance to power lines" writes a text file with the tool version (`0.2.dev0`, as PEP 440 writes the work towards 0.2), the full id of the algorithm, the time of the run with its time zone, the versions of QGIS and Python, the user's note on the area and the dates of the data, the CRS of the run, every input layer with its number of features, file name and SHA-256 of the file, the bands file with its SHA-256, and the result by band. Only file names are written, not paths. New parameters: NOTE (optional text) and REPORT (output text file). Checked on Lena: the SHA-256 sums agree with `shasum -a 256`; a second run on the same files differs only in the time of the run.

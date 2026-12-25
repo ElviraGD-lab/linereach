@@ -11,6 +11,6 @@ The tool grows in versions. Each version leaves a result that can be shown and c
 | 0.9 | Every check in `CHECKS.md` run and reported, the run on Cabrales without any change to the code among them; tests run automatically on every commit | |
 | 1.0 | Plugin in the QGIS plugin repository, DOI | all six |
 
-Done: 0.1, 23 December 2026 (`CHANGELOG.md`).
+Done: 0.1, 23 December 2026; 0.2, 25 December 2026 (`CHANGELOG.md`).
 
 With 1.0: a run on all 78 municipalities of Asturias, for the test of the preregistered hypothesis against the 112 calls about trees on lines.

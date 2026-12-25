@@ -33,8 +33,8 @@ from qgis.PyQt.QtCore import QMetaType
 import linereach_core as core
 import linereach_qgis
 
-# Version of LineReach as PEP 440 writes it: "0.2.dev0" is the work towards version 0.2.
-TOOL_VERSION = "0.2.dev0"
+# Version of LineReach as PEP 440 writes it.
+TOOL_VERSION = "0.2"
 BANDS_FILE = Path(__file__).resolve().parent / "config" / "distance_bands.csv"
 
 
