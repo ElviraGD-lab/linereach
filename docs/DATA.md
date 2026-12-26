@@ -1,6 +1,6 @@
 # Data register
 
-Version 0.16, 2026-12-26. Every source of the tool and of the study built on it: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The first table lists what the tool itself reads; the second, what only the study and its checks use. The last table is filled in when each source is downloaded.
+Version 0.17, 2026-12-26. Every source of the tool and of the study built on it: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The first table lists what the tool itself reads; the second, what only the study and its checks use. The last table is filled in when each source is downloaded.
 
 ## Sources the tool reads
 
@@ -35,11 +35,13 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 - D3b: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)`, linked to [asturias.es](https://www.asturias.es/)
 - D4: not required by the licence; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21`
 - D5: the formula from the service description: `CC BY 4.0 scne.es`
+- D8: as the terms of service ask: `© openrouteservice by HeiGIT | Data from OpenStreetMap`, linked to [openstreetmap.org/copyright](https://openstreetmap.org/copyright); the travel times received are licensed under CC BY-SA 4.0
 
 ## Conditions
 
 - **D1, D3, D5.** Any use, commercial included. The attribution is visible next to the data: under a map, an image or a table.
 - **D2.** Attribution on every map and table. A database built from these data and given to others is licensed under the ODbL. Maps and tables can carry any licence; on request, the data behind them are offered.
+- **D8.** HeiGIT terms of service and plans, read on 2026-12-26 (account.heigit.org, "Terms of Service" and "Plans"). Free Standard plan: Directions V2 at most 2,000 requests a day and 40 a minute; requests are sent at most one every 2 seconds. The terms forbid transmitting personal data: no building, no building identifier and no building coordinate is sent. Each request carries two points only: the fire station and the point on the road where the building is joined to the road network, which is also the end point of the travel time computed by the tool. Results from openrouteservice are licensed under CC BY-SA 4.0; the travel times received are kept with that licence and attribution. HeiGIT advises against openrouteservice as the primary or sole source for emergency routing; it is used here only as an independent check of the tool, never as its input.
 - **D6.** Our table; its points come from OpenStreetMap, so the table is given under the ODbL 1.0 with the attribution of D2. A row whose hours are `unknown` is not counted as a station staffed 24 h.
 - **D4.** Public and commercial use only of information we have transformed. The original files are never redistributed: not in this repository, not on the web, not by any other means. Results are never called "cartografía catastral", "información catastral" or anything that could be confused with them.
 - **D3b.** Licence confirmed for this layer on 14 December 2026, which was the first download of this layer: the prototype run of 29 November 2026 asked the service for it, the layer did not load, and the run had no IDEAS line (log of that run: "ideas valid False", 0 features). The service states no date of last update for the layer; the attribution gives the year of the survey flight. As for D1, D3 and D5: any use, with the attribution visible next to the data. The service returns at most 1,000 features per request: the layer is read by the rectangle of the zone, and the number of features received is checked against that limit; where an area holds more, the layer is read with WFS paging (`pagingEnabled`, `pageSize` in the layer address) and the check stays as a safeguard.
@@ -58,6 +60,6 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 | D5 | IGN map service (WMS) `https://www.ign.es/wms-inspire/pnoa-ma`, layer `OI.OrthoimageCoverage`; the flight date and resolution of each part are given by the layer `OI.MosaicElement` of the same service | PNOA máxima actualidad: at the centre of Lena, flight of 2023-09, 0.25 m | 2026-12-22 | viewed through the service; on 22 December 2026 also saved locally, from the same layer at 0.25 m: 100 squares of 400 × 400 m around the buildings of the distance sample, kept in `data/` of the workspace, not in this folder; EPSG:25830; attribution `CC BY 4.0 scne.es`, as the service states (`AccessConstraints`) |
 | D6 | `data/fire_stations_asturias.csv` in this folder, 21 rows: the 19 stations of SEPA and the stations of the municipal services of Oviedo and Gijón | operating hours of SEPA read on 2026-12-13 from 112asturias.es (one page per station); Gijón read on 2026-12-26 from gijon.es ("Abierto 24 horas"); Oviedo: oviedo.es gives the address and no hours, written `unknown` | 2026-12-26 | points from the Geofabrik extract of D2 (data up to 2026-12-13): the building of the station where OpenStreetMap has it (centre of its outline), otherwise the place node of the village whose address is given in TED notice 585083-2021 (Cangas del Narcea, Somiedo, Tineo, Valdés; column `location` = `village`); every point checked against the OpenStreetMap object named in its row; the point of Gijón lies 40 m from the coordinates on gijon.es |
 | D7 | not yet | | | |
-| D8 | not yet | | | |
+| D8 | openrouteservice Directions V2, profile `driving-hgv`, 30 requests for the check "Travel time" (`CHECKS.md`, 26 December 2026) | the state of the service on the day of the requests | not yet | terms read on 2026-12-26 (Conditions, D8) |
 | D9 | not yet | | | |
 | D10 | not yet | | | |
