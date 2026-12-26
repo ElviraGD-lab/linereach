@@ -48,7 +48,7 @@ The cadastre gives dwellings per building. An occupied dwelling usually houses m
 
 ## A6. Travel time is a lower bound
 
-Free roads, one speed per road class, no call handling or turnout time, the building joined to the nearest road in a straight line. In a storm the real time is longer and some roads are closed. Only fire stations of the service responsible for the municipality are used; in Asturias these are the stations of SEPA and the municipal services of Oviedo and Gijón. Roads and stations are taken within 20 km; the result is recalculated with 30 km, and if any time changes the margin is widened. Buildings that no road reaches are listed one by one, not dropped.
+Free roads, one speed per road class, no call handling or turnout time, the building joined in a straight line to the nearest node of the road graph (a road end or bend; in Lena the median distance is 11.0 m). In a storm the real time is longer and some roads are closed. Only fire stations of the service responsible for the municipality are used; in Asturias these are the stations of SEPA and the municipal services of Oviedo and Gijón. Roads and stations are taken within 20 km; the result is recalculated with 30 km, and if any time changes the margin is widened. Buildings that no road reaches are listed one by one, not dropped.
 
 **Effect.** Travel time is **understated**.
 
