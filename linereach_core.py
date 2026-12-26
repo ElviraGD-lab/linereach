@@ -18,29 +18,9 @@ import csv
 # a band includes its lower boundary and excludes its upper one.
 # Small numbers: published tables hide cells with fewer than 5 residential
 # buildings, and any cell whose value could be found by subtraction (specification, section 7).
-# Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# lorries, Reglamento General de Circulacion, articles 48 and 50
+# Road speeds: read from the LineReach settings file config/road_speeds.csv:
+# legal limits for lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
-
-# Settings
-road_speeds_kmh = {
-    "motorway": 90,
-    "motorway_link": 90,
-    "trunk": 90,
-    "trunk_link": 90,
-    "primary": 80,
-    "primary_link": 80,
-    "secondary": 80,
-    "secondary_link": 80,
-    "tertiary": 80,
-    "tertiary_link": 80,
-    "unclassified": 80,
-    "road": 80,
-    "residential": 50,
-    "track": 30,
-    "living_street": 20,
-    "service": 20,
-}
 
 
 @dataclass
@@ -170,6 +150,49 @@ def read_bands(path: Path) -> list[DistanceBand]:
         if band.to_m is not None and band.to_m <= band.from_m:
             raise ValueError(f"{where}: to_m must be greater than from_m")
     return bands
+
+
+def read_speeds(path: Path) -> dict[str, float]:
+    """Road speeds from config/road_speeds.csv, checked before use: road class -> km/h.
+
+    Stops with a clear message if a line of the file breaks the rules.
+    """
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        columns = ["road_class", "speed_kmh", "legal_type", "source"]
+        if reader.fieldnames != columns:
+            raise ValueError(f"{path.name}: the columns must be {columns}, found {reader.fieldnames}")
+        speeds = {}
+        for line_number, row in enumerate(reader, start=2):
+            where = f"{path.name}, line {line_number}"
+            road_class = row["road_class"].strip()
+            speed = to_number(row["speed_kmh"], where)
+            if road_class == "":
+                raise ValueError(f"{where}: road_class is empty")
+            if road_class in speeds:
+                raise ValueError(f"{where}: the class {road_class} is already in the file")
+            if speed is None or speed <= 0:
+                raise ValueError(f"{where}: speed_kmh must be a number above 0")
+            if row["source"].strip() == "":
+                raise ValueError(f"{where}: source is empty")
+            speeds[road_class] = speed
+    if not speeds:
+        raise ValueError(f"{path.name}: no speeds")
+    return speeds
+
+
+def road_speed(road_class: str, maxspeed_tag: str | None, speeds: dict[str, float]) -> float | None:
+    """Speed of one road segment, km/h: the speed of its class, or its maxspeed tag if that is lower.
+
+    None if the class has no speed in the settings. A maxspeed tag that is not
+    a whole number of km/h (for example "ES:urban" or "none") is not used.
+    """
+    speed = speeds.get(road_class)
+    if speed is None:
+        return None
+    if maxspeed_tag and maxspeed_tag.strip().isdigit():
+        speed = min(speed, float(maxspeed_tag.strip()))
+    return speed
 
 
 def band_for_distance(distance_m: float, bands: list[DistanceBand]) -> int | None:

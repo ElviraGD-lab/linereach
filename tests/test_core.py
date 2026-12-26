@@ -60,6 +60,17 @@ class TestTableAndTime(unittest.TestCase):
         hidden = core.cells_to_hide(cells, ["A", "B"], ["x", "y"])
         self.assertEqual(sorted(hidden), [("A", "x"), ("A", "y"), ("B", "x"), ("B", "y")])
 
+    def test_speeds_file(self):
+        speeds = core.read_speeds(tool_folder / "config" / "road_speeds.csv")
+        self.assertEqual(len(speeds), 16)
+        self.assertEqual(speeds["residential"], 50)
+
+    def test_road_speed(self):
+        speeds = {"primary": 80, "residential": 50}
+        tags = [("residential", None), ("primary", "60"), ("residential", "70"), ("primary", "ES:urban"), ("footway", "30")]
+        expected = [50, 60, 50, 80, None]
+        self.assertEqual([core.road_speed(c, m, speeds) for c, m in tags], expected)
+
     def test_segment_minutes(self):
         self.assertAlmostEqual(core.segment_minutes(2.4, 80), 1.8)
         self.assertIsNone(core.segment_minutes(2.4, None))

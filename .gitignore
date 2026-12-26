@@ -1,5 +1,6 @@
 .DS_Store
-data/
+data/*
+!data/fire_stations_asturias.csv
 out/
 __pycache__/
 *.pyc

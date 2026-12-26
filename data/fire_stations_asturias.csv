@@ -1,0 +1,22 @@
+name,service,hours,lon,lat,location,location_source,hours_source
+Avilés,SEPA,24 h,-5.914101,43.549159,station,OSM way/1106127661,112asturias.es parques-bomberos 2026-12-13
+Barres (Castropol),SEPA,24 h,-6.987757,43.531285,station,OSM way/1069439870,112asturias.es parques-bomberos 2026-12-13
+Cangas del Narcea,SEPA,24 h,-6.502405,43.238754,village,OSM node/989067324 (Tebongo),112asturias.es parques-bomberos 2026-12-13
+Cangas de Onís,SEPA,24 h,-5.113189,43.350068,station,OSM node/2435847295,112asturias.es parques-bomberos 2026-12-13
+Caso,SEPA,11:20-22:00,-5.384440,43.192385,station,OSM way/1243857204,112asturias.es parques-bomberos 2026-12-13
+Grado,SEPA,24 h,-6.068092,43.385309,station,OSM way/296109476,112asturias.es parques-bomberos 2026-12-13
+Grandas de Salime,SEPA,11:00-22:00,-6.877297,43.225744,station,OSM way/1529767926,112asturias.es parques-bomberos 2026-12-13
+Ibias,SEPA,11:00-22:00,-6.884484,43.027109,station,OSM way/82000394,112asturias.es parques-bomberos 2026-12-13
+La Morgal (Llanera),SEPA,24 h,-5.833368,43.435903,station,OSM node/472396838,112asturias.es parques-bomberos 2026-12-13
+Llanes,SEPA,24 h,-4.759629,43.406897,station,OSM node/491464718,112asturias.es parques-bomberos 2026-12-13
+Mieres,SEPA,24 h,-5.778977,43.237776,station,OSM way/266118324,112asturias.es parques-bomberos 2026-12-13
+Piloña,SEPA,24 h,-5.325870,43.350415,station,OSM way/217316360,112asturias.es parques-bomberos 2026-12-13
+Pravia,SEPA,24 h,-6.105482,43.488346,station,OSM way/441941319,112asturias.es parques-bomberos 2026-12-13
+Proaza,SEPA,24 h,-6.013332,43.251969,station,OSM way/449768717,112asturias.es parques-bomberos 2026-12-13
+San Martín del Rey Aurelio,SEPA,24 h,-5.628603,43.286530,station,OSM way/425692128,112asturias.es parques-bomberos 2026-12-13
+Somiedo,SEPA,11:20-22:00,-6.257251,43.093150,village,OSM node/128529689 (Pola de Somiedo),112asturias.es parques-bomberos 2026-12-13
+Tineo,SEPA,24 h,-6.416546,43.333974,village,OSM node/123743719 (Tineo),112asturias.es parques-bomberos 2026-12-13
+Valdés,SEPA,24 h,-6.535741,43.543900,village,OSM node/101422863 (Luarca),112asturias.es parques-bomberos 2026-12-13
+Villaviciosa,SEPA,24 h,-5.436773,43.485138,station,OSM way/425016689,112asturias.es parques-bomberos 2026-12-13
+Oviedo,Oviedo,unknown,-5.823691,43.371481,station,OSM node/493427699,oviedo.es bomberos 2026-12-26 no hours
+Gijón,Gijón,24 h,-5.679545,43.515340,station,OSM way/416149144,gijon.es directorio parque-de-bomberos 2026-12-26

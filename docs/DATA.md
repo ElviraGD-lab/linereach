@@ -1,6 +1,6 @@
 # Data register
 
-Version 0.15, 2026-12-23. Every source of the tool and of the study built on it: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The first table lists what the tool itself reads; the second, what only the study and its checks use. The last table is filled in when each source is downloaded.
+Version 0.16, 2026-12-26. Every source of the tool and of the study built on it: what it is, where it is offered, its licence, the exact attribution and the conditions of use. The first table lists what the tool itself reads; the second, what only the study and its checks use. The last table is filled in when each source is downloaded.
 
 ## Sources the tool reads
 
@@ -10,7 +10,7 @@ Version 0.15, 2026-12-23. Every source of the tool and of the study built on it:
 | D2 | OpenStreetMap | overhead power lines (`power=line`, `power=minor_line`); roads (`highway=*`), from the same extract and so of the same date | regional extract, Geofabrik | ODbL 1.0 |
 | D3 | BTN, IGN | power lines, entity 0710L | CNIG Download Centre | CC BY 4.0 |
 | D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service: the feed is organised by province, each file holds one municipality | Cadastre INSPIRE licence 1.0, July 2016 |
-| D6 | Fire stations | stations, operating hours and responsible service | our own table, compiled from the list of stations published by SEPA (Servicio de Emergencias del Principado de Asturias) and from the municipal fire services of Oviedo and Gijón; the source and the date it was read are written in each row | ours |
+| D6 | Fire stations | stations, operating hours and responsible service | our own table, compiled from the list of stations published by SEPA (Servicio de Emergencias del Principado de Asturias) and from the municipal fire services of Oviedo and Gijón; the source and the date it was read are written in each row; the points are taken from OpenStreetMap | ours; as the points come from OpenStreetMap, the table is offered under ODbL 1.0 |
 
 ## Sources of the study and its checks
 
@@ -40,6 +40,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 
 - **D1, D3, D5.** Any use, commercial included. The attribution is visible next to the data: under a map, an image or a table.
 - **D2.** Attribution on every map and table. A database built from these data and given to others is licensed under the ODbL. Maps and tables can carry any licence; on request, the data behind them are offered.
+- **D6.** Our table; its points come from OpenStreetMap, so the table is given under the ODbL 1.0 with the attribution of D2. A row whose hours are `unknown` is not counted as a station staffed 24 h.
 - **D4.** Public and commercial use only of information we have transformed. The original files are never redistributed: not in this repository, not on the web, not by any other means. Results are never called "cartografía catastral", "información catastral" or anything that could be confused with them.
 - **D3b.** Licence confirmed for this layer on 14 December 2026, which was the first download of this layer: the prototype run of 29 November 2026 asked the service for it, the layer did not load, and the run had no IDEAS line (log of that run: "ideas valid False", 0 features). The service states no date of last update for the layer; the attribution gives the year of the survey flight. As for D1, D3 and D5: any use, with the attribution visible next to the data. The service returns at most 1,000 features per request: the layer is read by the rectangle of the zone, and the number of features received is checked against that limit; where an area holds more, the layer is read with WFS paging (`pagingEnabled`, `pageSize` in the layer address) and the check stays as a safeguard.
 - **Data received on request.** The tool reads none. The study preregistered on OSF (doi:10.17605/OSF.IO/2CF6X) also uses one dataset released for reuse, the 112 Asturias incidents (SEPA, extraction of 19.11.2026). It is not an input of the tool and never enters this folder; it is kept, with its conditions and attribution, in the data folder of the book that documents the tool.
@@ -55,7 +56,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 | D3b | IDEAS WFS, `ServiciosInstalaciones:Líneas_eléctricas`, read by the rectangle of the 1 km zone | flight of 2003 | 2026-12-14 | 609 features in the rectangle, 381 inside the zone, EPSG:25830; the result is kept in `output/lines.gpkg` of the workspace, not in this folder |
 | D4 | Catastro INSPIRE download service, ATOM feed of province 33: file `A.ES.SDGC.BU.33033.zip`, layer `building` | release of 21 August 2026 | 2026-12-19 | 5,155 buildings, of which 4,183 residential, EPSG:25830; SHA-256 `dbe62c85a8263a498dbbb9633997303392096f203767df4f2f5676b3fd4239ae`; opened inside the ZIP, never unpacked; kept in `data/` of the workspace, not in this folder |
 | D5 | IGN map service (WMS) `https://www.ign.es/wms-inspire/pnoa-ma`, layer `OI.OrthoimageCoverage`; the flight date and resolution of each part are given by the layer `OI.MosaicElement` of the same service | PNOA máxima actualidad: at the centre of Lena, flight of 2023-09, 0.25 m | 2026-12-22 | viewed through the service; on 22 December 2026 also saved locally, from the same layer at 0.25 m: 100 squares of 400 × 400 m around the buildings of the distance sample, kept in `data/` of the workspace, not in this folder; EPSG:25830; attribution `CC BY 4.0 scne.es`, as the service states (`AccessConstraints`) |
-| D6 | not yet | | | |
+| D6 | `data/fire_stations_asturias.csv` in this folder, 21 rows: the 19 stations of SEPA and the stations of the municipal services of Oviedo and Gijón | operating hours of SEPA read on 2026-12-13 from 112asturias.es (one page per station); Gijón read on 2026-12-26 from gijon.es ("Abierto 24 horas"); Oviedo: oviedo.es gives the address and no hours, written `unknown` | 2026-12-26 | points from the Geofabrik extract of D2 (data up to 2026-12-13): the building of the station where OpenStreetMap has it (centre of its outline), otherwise the place node of the village whose address is given in TED notice 585083-2021 (Cangas del Narcea, Somiedo, Tineo, Valdés; column `location` = `village`); every point checked against the OpenStreetMap object named in its row; the point of Gijón lies 40 m from the coordinates on gijon.es |
 | D7 | not yet | | | |
 | D8 | not yet | | | |
 | D9 | not yet | | | |

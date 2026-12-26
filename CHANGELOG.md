@@ -1,5 +1,14 @@
 # Changelog
 
+## Towards 0.3
+
+Travel time from the nearest fire station of the responsible service (output 1 complete) and urgency.
+
+### 26 December 2026
+- Core: road speeds are read from `config/road_speeds.csv` by `read_speeds`, which checks every line (the columns, an empty or repeated class, a speed that is not a number above 0, an empty source); the dictionary of speeds in the core is removed, so the settings file is the only place of the speeds (assumption A7). `road_speed` gives the speed of one road segment: the speed of its class, or its OpenStreetMap `maxspeed` if that is a whole number of km/h and lower. Two tests (12 tests).
+- `data/fire_stations_asturias.csv` (D6): the 19 stations of SEPA and the stations of Oviedo and Gijón, with service, operating hours, point and the source of each row. Checked: every point agrees with the OpenStreetMap object of its row; the point of Gijón lies 40 m from the coordinates published by the city. For Lena, 3 stations of SEPA lie within 20 km of the boundary (Mieres 5.0 km, Proaza 13.3 km, San Martín del Rey Aurelio 16.2 km); the station of Oviedo, 18.7 km, belongs to another service and is not used.
+- Roads for Lena (workspace, book lesson): 22,197 segments of OpenStreetMap inside the 20 km zone, 5,574.3 km, each with its speed and minutes; 1,592 segments are slower than their class because of `maxspeed`; the `oneway` tag is kept for routing. Checked: the length summed by class equals the total; the minutes of the longest segment (secondary, 15,377 m, 80 km/h) recomputed by hand: 11.53.
+
 ## 0.2, 25 December 2026
 
 The second version. It is not a release: the first release, with a DOI, is planned for 1.0. The core in plain Python with tests; the calculation of distance and band as one Processing algorithm, "Distance to power lines", with any number of line layers (the open maps, the network operator's data or both), settings in files and a run report (output 6). The same module runs unchanged in QGIS 3.44.16 and 4.4.0; checked on Lena: on all 4183 residential buildings the distance, the band and the line source are identical in both, and the two run reports differ only in the time of the run and the version of QGIS.

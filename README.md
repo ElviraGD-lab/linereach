@@ -23,6 +23,10 @@ LineReach is a QGIS tool for QGIS 3.44 and 4.x. For one municipality it finds th
 - [`linereach_algorithm.py`](linereach_algorithm.py): the Processing algorithm "Distance to power lines" and the LineReach group of the Processing Toolbox.
 - [`tests/test_core.py`](tests/test_core.py): tests of the core. From this folder, with the Python of QGIS: `python -m unittest discover -s tests -v`.
 
+## Data
+
+- [`data/fire_stations_asturias.csv`](data/fire_stations_asturias.csv): the fire stations of Asturias (D6 in `docs/DATA.md`): service, operating hours, point and the source of each row. Points from OpenStreetMap: © OpenStreetMap contributors, ODbL 1.0.
+
 ## How it is being built
 
 The tool is built step by step in the open book *From Field to Code: PyQGIS from Scratch*:
