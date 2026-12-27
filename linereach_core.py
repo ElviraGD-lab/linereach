@@ -23,6 +23,8 @@ import csv
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 # Urgency: read from the LineReach settings file config/urgency_matrix.csv:
 # distance band x travel-time band -> class 1 (first) to 5; the values are our choice.
+# Grid: the European 1 km grid, Grid_ETRS89-LAEA (INSPIRE D2.8.I.2, section 5.2.1): its cells are counted
+# from the origin of EPSG:3035, and a cell is named by its lower-left corner, northing first.
 
 
 @dataclass
@@ -254,6 +256,23 @@ def urgency_class(band: int | None, minutes: float | None,
         if from_min <= minutes and (to_min is None or minutes < to_min):
             return value
     return None                           # negative minutes: check the travel time
+
+
+def grid_cell(x: float, y: float, cell_m: int = 1000) -> tuple[int, int]:
+    """Lower-left corner, in metres, of the grid cell that holds the point (x, y).
+
+    The cells are counted from the origin of the CRS of the grid.
+    A cell includes its left and lower edges and excludes its right and upper ones.
+    """
+    return (int(x // cell_m) * cell_m, int(y // cell_m) * cell_m)
+
+
+def cell_code(x0: int, y0: int) -> str:
+    """Code of a 1 km cell of the European grid from its lower-left corner in EPSG:3035.
+
+    Written as INSPIRE writes it: the size, then the northing and the easting in kilometres.
+    """
+    return f"1kmN{y0 // 1000}E{x0 // 1000}"
 
 
 def band_for_distance(distance_m: float, bands: list[DistanceBand]) -> int | None:

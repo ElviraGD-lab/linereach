@@ -1,5 +1,12 @@
 # Changelog
 
+## Towards 0.4
+
+### 28 December 2026
+- Core: `grid_cell` gives the lower-left corner of the grid cell that holds a point (cells counted from the origin of the CRS; a cell includes its left and lower edges), `cell_code` writes the code of a 1 km cell of the European grid as INSPIRE writes it (`1kmN2599E4695`, the example of D2.8.I.2, section 5.2.1, is a test). Tests: 16.
+- Grid for Lena (output 4; exploratory in the study, section 13, item 2): every residential building is counted in the cell of the European 1 km grid, Grid_ETRS89-LAEA (EPSG:3035), that holds its point on surface; a cell gets its buildings, its dwellings and its most urgent class, and a cell with fewer than 5 residential buildings carries no numbers. Lena: residential buildings in 97 cells; 79 cells shown, with 4,142 of 4,183 buildings and 8,152 of 8,196 dwellings; 18 cells with no numbers (41 buildings, 44 dwellings together). Most urgent class of the shown cells: class 1 in 1 cell, class 2 in 15, class 3 in 24, class 4 in 15, class 5 in 24. Saved as a layer of squares and two rasters of 17 x 23 pixels of 1000 m, one pixel for one cell (urgency class; dwellings). Checked: the buildings of the cells add up to the buildings of the layer; the rasters have 79 pixels with data and the dwellings raster sums to 8,152; the buildings of the largest cell (504) counted again by geometry. The calculation is in the scripts of the book `field-to-code-pyqgis`; the rule of the cell is in the core.
+- Documents: the grid is step 7 of the calculation (specification, section 4); assumption A9, the grid is one of many possible grids.
+
 ## 0.3, 27 December 2026
 
 The third version. It is not a release. Travel time from the nearest fire station of the responsible service for every residential building, by day and by night; the urgency class of every building from the urgency matrix, a settings file whose values are our choice; the lines cut into sections, each with the buildings and dwellings near it, the longest travel time among them and the most urgent class. Outputs 1 and 2 of the specification are complete. The calculation of travel time, urgency and sections is in the scripts of the book `field-to-code-pyqgis`; the rules are in the core, with tests.

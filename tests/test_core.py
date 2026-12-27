@@ -90,5 +90,16 @@ class TestUrgency(unittest.TestCase):
         self.assertEqual([core.urgency_class(b, m, urgency) for b, m in cases], expected)
 
 
+class TestGrid(unittest.TestCase):
+
+    def test_grid_cell(self):
+        self.assertEqual(core.grid_cell(2913250.0, 2385999.9), (2913000, 2385000))
+        self.assertEqual(core.grid_cell(2913000.0, 2386000.0), (2913000, 2386000))   # on the corner: this cell, not the one before
+        self.assertEqual(core.grid_cell(2913250.0, 2385999.9, 100), (2913200, 2385900))
+
+    def test_cell_code(self):
+        self.assertEqual(core.cell_code(4695000, 2599000), "1kmN2599E4695")           # the example of the INSPIRE specification
+
+
 if __name__ == "__main__":
     unittest.main()

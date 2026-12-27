@@ -1,6 +1,6 @@
 # Assumptions
 
-Version 0.9, 2026-12-27. Every simplification is recorded here with its reason, the direction in which it biases the result, and the check that can reveal it.
+Version 0.10, 2026-12-28. Every simplification is recorded here with its reason, the direction in which it biases the result, and the check that can reveal it.
 
 ## A1. The regulatory distance is context, not the basis of comparison
 
@@ -73,3 +73,11 @@ The description of the boundary layer (IDEAS, Unidades Administrativas, layer Co
 **Effect.** No building is lost or counted twice between municipalities. Lengths of line reported "inside the boundary" carry the imprecision of the boundary. In Lena, 4 of 4,183 residential buildings (5 dwellings) are not inside the boundary: two cross it, one lies 8.4 m and one 148.1 m beyond it. The last distance is more than the stated precision explains; we do not know why.
 
 **Check.** The number of residential buildings not inside the boundary, printed by the buildings script and stated in the run report.
+
+## A9. The grid is one of many possible grids
+
+The cells are those of the European 1 km grid; a building belongs to the cell that holds its point on surface. Another cell size or another origin would group the same buildings differently, and a hamlet cut by a cell edge may fall below 5 buildings in both cells.
+
+**Effect.** The total of the municipality does not depend on the grid; the value of a single cell does. Cells with fewer than 5 residential buildings carry no numbers, so the dwellings shown on the grid are **fewer** than the dwellings of the municipality; isolated houses, often the farthest from help, are the ones that disappear.
+
+**Check.** Totals: the buildings of all cells add up to the buildings of the layer; the grid script prints how many buildings and dwellings are in the shown cells.

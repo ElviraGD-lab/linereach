@@ -1,6 +1,6 @@
 # LineReach: specification
 
-Version 0.9, 27 December 2026 (version 0.1: 29 November 2026). What changed in each version is recorded in `CHANGELOG.md`. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
+Version 0.10, 28 December 2026 (version 0.1: 29 November 2026). What changed in each version is recorded in `CHANGELOG.md`. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
 
 ## 1. The question
 
@@ -43,6 +43,7 @@ Buildings and lines are taken inside the municipality (lines also 1 km around it
 4. **Travel time.** The time for a fire engine to drive from the nearest station to the building along free roads, by day (all stations) and by night (stations staffed 24 h). It is a lower bound: no call handling, no turnout, no snow, no fallen trees.
 5. **Urgency class.** From the urgency matrix: distance band × travel-time band → class 1 (first) to 5.
 6. **Line sections.** Lines are cut into sections of equal length; each section gets the dwellings near it and the longest travel time among them.
+7. **Grid.** Residential buildings are counted by the cells of the European 1 km grid (Grid_ETRS89-LAEA, EPSG:3035); a building belongs to the cell that holds its point on surface. Each cell gets its buildings, its dwellings and its most urgent class.
 
 ## 5. Outputs
 
