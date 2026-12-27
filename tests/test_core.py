@@ -12,6 +12,7 @@ sys.path.insert(0, str(tool_folder))
 import linereach_core as core
 
 bands = core.read_bands(tool_folder / "config" / "distance_bands.csv")
+urgency = core.read_urgency(tool_folder / "config" / "urgency_matrix.csv")
 
 
 class TestDistanceBands(unittest.TestCase):
@@ -62,8 +63,9 @@ class TestTableAndTime(unittest.TestCase):
 
     def test_speeds_file(self):
         speeds = core.read_speeds(tool_folder / "config" / "road_speeds.csv")
-        self.assertEqual(len(speeds), 16)
+        self.assertEqual(len(speeds), 17)
         self.assertEqual(speeds["residential"], 50)
+        self.assertEqual(speeds["pedestrian"], 10)
 
     def test_road_speed(self):
         speeds = {"primary": 80, "residential": 50}
@@ -74,6 +76,18 @@ class TestTableAndTime(unittest.TestCase):
     def test_segment_minutes(self):
         self.assertAlmostEqual(core.segment_minutes(2.4, 80), 1.8)
         self.assertIsNone(core.segment_minutes(2.4, None))
+
+
+class TestUrgency(unittest.TestCase):
+
+    def test_urgency_file(self):
+        self.assertEqual(sorted(urgency), [1, 2, 3, 4, 5])
+        self.assertEqual(urgency[1], [(0, 10, 3), (10, 20, 2), (20, 30, 1), (30, None, 1)])
+
+    def test_urgency_class(self):
+        cases = [(1, 5.0), (1, 10.0), (1, 45.0), (2, 9.99), (4, 25.0), (5, 60.0), (1, None), (6, 5.0)]
+        expected = [3, 2, 1, 4, 4, 5, 1, None]   # a time band includes its lower boundary only; no road: the slowest band
+        self.assertEqual([core.urgency_class(b, m, urgency) for b, m in cases], expected)
 
 
 if __name__ == "__main__":

@@ -15,3 +15,4 @@ residential,50,urban street: higher limit,RGC art. 50.1.c
 track,30,unpaved road,RGC art. 48.1.f
 living_street,20,urban street with pedestrian priority,none: our choice
 service,20,access road,none: our choice
+pedestrian,10,pedestrian street,none: our choice

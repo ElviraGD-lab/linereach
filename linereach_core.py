@@ -21,6 +21,8 @@ import csv
 # Road speeds: read from the LineReach settings file config/road_speeds.csv:
 # legal limits for lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
+# Urgency: read from the LineReach settings file config/urgency_matrix.csv:
+# distance band x travel-time band -> class 1 (first) to 5; the values are our choice.
 
 
 @dataclass
@@ -193,6 +195,65 @@ def road_speed(road_class: str, maxspeed_tag: str | None, speeds: dict[str, floa
     if maxspeed_tag and maxspeed_tag.strip().isdigit():
         speed = min(speed, float(maxspeed_tag.strip()))
     return speed
+
+
+def read_urgency(path: Path) -> dict[int, list[tuple[float, float | None, int]]]:
+    """Urgency matrix from config/urgency_matrix.csv, checked before use.
+
+    Distance band -> its travel-time bands in order, each as (from_min, to_min, urgency_class).
+    A time band includes its lower boundary and excludes its upper one;
+    to_min is None for the last time band of a distance band.
+    Stops with a clear message if a line of the file breaks the rules.
+    """
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        columns = ["band", "from_min", "to_min", "urgency_class", "source"]
+        if reader.fieldnames != columns:
+            raise ValueError(f"{path.name}: the columns must be {columns}, found {reader.fieldnames}")
+        urgency = {}
+        for line_number, row in enumerate(reader, start=2):
+            where = f"{path.name}, line {line_number}"
+            band = to_number(row["band"], where)
+            from_min = to_number(row["from_min"], where)
+            to_min = to_number(row["to_min"], where)
+            value = to_number(row["urgency_class"], where)
+            if band is None or from_min is None or value is None:
+                raise ValueError(f"{where}: band, from_min and urgency_class must be filled")
+            if value not in (1, 2, 3, 4, 5):
+                raise ValueError(f"{where}: urgency_class must be a whole number from 1 to 5")
+            if row["source"].strip() == "":
+                raise ValueError(f"{where}: source is empty")
+            times = urgency.setdefault(int(band), [])
+            expected = times[-1][1] if times else 0
+            if from_min != expected:
+                raise ValueError(f"{where}: the time band starts at {from_min} min, expected {expected}")
+            if to_min is not None and to_min <= from_min:
+                raise ValueError(f"{where}: to_min must be greater than from_min")
+            times.append((from_min, to_min, int(value)))
+    if not urgency:
+        raise ValueError(f"{path.name}: no rows")
+    for band, times in urgency.items():
+        if times[-1][1] is not None:
+            raise ValueError(f"{path.name}, band {band}: the last time band must have no upper boundary")
+    return urgency
+
+
+def urgency_class(band: int | None, minutes: float | None,
+                  urgency: dict[int, list[tuple[float, float | None, int]]]) -> int | None:
+    """Urgency class of a building, 1 (first) to 5, from its distance band and its travel time in minutes.
+
+    None if the matrix has no such distance band. A building that no road reaches
+    (minutes is None) is placed in the last, slowest time band of its distance band.
+    """
+    times = urgency.get(band)
+    if times is None:
+        return None
+    if minutes is None:
+        return times[-1][2]
+    for from_min, to_min, value in times:
+        if from_min <= minutes and (to_min is None or minutes < to_min):
+            return value
+    return None                           # negative minutes: check the travel time
 
 
 def band_for_distance(distance_m: float, bands: list[DistanceBand]) -> int | None:

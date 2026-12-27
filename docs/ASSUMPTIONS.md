@@ -1,6 +1,6 @@
 # Assumptions
 
-Version 0.8, 2026-12-19. Every simplification is recorded here with its reason, the direction in which it biases the result, and the check that can reveal it.
+Version 0.9, 2026-12-27. Every simplification is recorded here with its reason, the direction in which it biases the result, and the check that can reveal it.
 
 ## A1. The regulatory distance is context, not the basis of comparison
 
@@ -40,7 +40,7 @@ BTN maps lines on towers or poles and does not capture underground stretches (sp
 
 ## A5. Dwellings are not people
 
-The cadastre gives dwellings per building. An occupied dwelling usually houses more than one person (Spain, 2021 census: 1.78 inhabitants per dwelling, INE); empty and second homes pull the number of people down, care homes and hotels push it up. Some buildings may have no dwellings recorded; how many is counted when the cadastre is downloaded.
+The cadastre gives dwellings per building. A dwelling usually houses more than one person (Spain, 2021 census: 1.78 inhabitants per dwelling, all dwellings counted, INE); empty and second homes pull the number of people down, care homes and hotels push it up. Some buildings may have no dwellings recorded; how many is counted when the cadastre is downloaded.
 
 **Effect.** Results are in dwellings and are not converted into people.
 
@@ -48,7 +48,7 @@ The cadastre gives dwellings per building. An occupied dwelling usually houses m
 
 ## A6. Travel time is a lower bound
 
-Free roads, one speed per road class, no call handling or turnout time, the building joined in a straight line to the nearest node of the road graph (a road end or bend; in Lena the median distance is 11.0 m). In a storm the real time is longer and some roads are closed. Only fire stations of the service responsible for the municipality are used; in Asturias these are the stations of SEPA and the municipal services of Oviedo and Gijón. Roads and stations are taken within 20 km; the result is recalculated with 30 km, and if any time changes the margin is widened. Buildings that no road reaches are listed one by one, not dropped.
+Free roads, one speed per road class, no call handling or turnout time, the building joined in a straight line to the nearest node of the road graph that a station reaches (a road end or bend; in Lena the median distance is 10.9 m, and 21 of 4,183 buildings lie more than 100 m from their node). In a storm the real time is longer and some roads are closed. Only fire stations of the service responsible for the municipality are used; in Asturias these are the stations of SEPA and the municipal services of Oviedo and Gijón. Roads and stations are taken within 20 km; the result is recalculated with 30 km, and if any time changes the margin is widened. Buildings that no road reaches are listed one by one, not dropped.
 
 **Effect.** Travel time is **understated**.
 
@@ -56,7 +56,7 @@ Free roads, one speed per road class, no call handling or turnout time, the buil
 
 ## A7. Road speeds are a setting
 
-The speed for each road class is in `config/road_speeds.csv`, with its source. Speeds are the legal limits for lorries (Reglamento General de Circulación, RGC, articles 48 and 50): the main fire engine, a tanker with a pump, is a lorry. Where an OSM class can be more than one legal road type, the higher limit is taken. Two classes have no legal limit of their own (`living_street`, `service`); their values are our choice and the file says so.
+The speed for each road class is in `config/road_speeds.csv`, with its source. Speeds are the legal limits for lorries (Reglamento General de Circulación, RGC, articles 48 and 50): the main fire engine, a tanker with a pump, is a lorry. Where an OSM class can be more than one legal road type, the higher limit is taken. Three classes have no legal limit of their own (`living_street`, `service`, `pedestrian`); their values are our choice and the file says so.
 
 Where an OpenStreetMap way carries `maxspeed` lower than the limit of its class, the lower value is used. The speeds are read from the settings file; the code holds none.
 
