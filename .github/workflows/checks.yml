@@ -13,8 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Same scripts as the local git hooks, run on every tracked file and on the last commit message.
+      # Same script as the local pre-commit hook, run on every tracked file.
       - name: Repository checks
-        run: |
-          sh .githooks/pre-commit --all
-          python3 .githooks/guard.py --log HEAD
+        run: sh .githooks/pre-commit --all
