@@ -7,6 +7,7 @@ Every run writes a run report: what was run, on which files, with which settings
 
 from datetime import datetime
 from pathlib import Path
+import configparser
 import hashlib
 import platform
 
@@ -30,12 +31,18 @@ from qgis.core import (
 )
 from qgis.PyQt.QtCore import QMetaType
 
-import linereach_core as core
-import linereach_qgis
+from . import linereach_core as core
+from . import linereach_qgis
 
-# Version of LineReach as PEP 440 writes it.
-TOOL_VERSION = "0.2"
-BANDS_FILE = Path(__file__).resolve().parent / "config" / "distance_bands.csv"
+TOOL_FOLDER = Path(__file__).resolve().parent
+BANDS_FILE = TOOL_FOLDER / "config" / "distance_bands.csv"
+
+# The version of LineReach is written in one place, metadata.txt, as PEP 440 writes it:
+# "0.4.dev0" is the work towards version 0.4.
+metadata = configparser.ConfigParser()
+if not metadata.read(TOOL_FOLDER / "metadata.txt", encoding="utf-8"):
+    raise FileNotFoundError(f"no metadata.txt in {TOOL_FOLDER}")
+TOOL_VERSION = metadata["general"]["version"]
 
 
 def sha256_of(path: Path) -> str:
