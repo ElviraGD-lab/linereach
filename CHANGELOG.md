@@ -17,6 +17,7 @@
 - Check "Portability": version 0.4.1 ran on Cabrales (INE 33008) with no change to the code or to the settings files, and wrote all its outputs: passed. Cabrales: 3,025 residential buildings with 3,260 dwellings; by distance band 59, 153, 426, 953 and 1,434 buildings; a travel time for every building; urgency classes 1 to 5: 110, 242, 509, 643 and 1,521 buildings; 494 line sections, 79 with buildings near them; grid: 53 cells, 35 shown; table by parish: 50 rows, 19 hidden.
 - Study: the agreement of the three line maps (RQ1) and the dwellings near lines by line map (RQ2), for Lena and Cabrales, with the exploratory tables announced for them; the figures are in the OSF log (`docs/OSF-LOG.md`, 29 December 2026).
 - Data register: the downloads for Cabrales (boundary and parishes, IDEAS lines, cadastre buildings).
+- Position error of the lines (RQ3 of the study): the seed, 20261229, and the rule of the simulation are fixed before it is made: 1,000 realisations; every line feature shifted as a whole by a random vector, normal with a standard deviation of 2.12 m on each axis and never longer than 5 m (the stated accuracy of BTN); line inputs BTN alone, and BTN and OpenStreetMap together; in each realisation the dwellings nearer than 25 m to a line; reported as the median and the 2.5th and 97.5th percentiles.
 
 ## 0.4, 29 December 2026
 
