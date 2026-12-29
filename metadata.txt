@@ -1,8 +1,8 @@
 [general]
 name=LineReach
 description=Residential buildings near overhead power lines, and how long help takes to reach them
-about=For one municipality: the distance from every residential building to the nearest overhead power line, the distance band and a run report. Everything that depends on the place is an input. The tool measures consequences, not the probability of a line failure.
-version=0.4.dev0
+about=For one municipality, in one run: residential buildings with the distance to the nearest overhead power line, the travel time of a fire engine and an urgency class; line sections with the buildings near them; a table by sub-area; a 1 km grid with no individual buildings; a completeness map of the line data; a run report. Everything that depends on the place is an input. The tool measures consequences, not the probability of a line failure.
+version=0.4
 qgisMinimumVersion=3.44
 qgisMaximumVersion=4.99
 author=Elvira Gayanova

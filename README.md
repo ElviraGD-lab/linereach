@@ -4,7 +4,7 @@ Homes within reach of overhead power lines, and how long help takes to reach the
 
 LineReach is a QGIS tool for QGIS 3.44 and 4.x. For one municipality it finds the residential buildings that stand close to overhead power lines, counts the dwellings in them, and estimates how long a fire engine needs to drive there from the nearest station. It reports the result for three kinds of user: by building, by line section, and by territory.
 
-> Status: in development (December 2026). Version 0.3 is complete (27 December 2026, `CHANGELOG.md`): the distance and band of every residential building as one Processing algorithm with a run report, in QGIS 3.44 and 4.x; travel time, urgency class and line sections for every building of one municipality, with their rules in the core. The grid follows in version 0.4; there is no release yet.
+> Status: in development (December 2026). Version 0.4 is complete (29 December 2026, `CHANGELOG.md`): all six outputs of the specification for one municipality in one run of the plugin, in QGIS 3.44 and 4.x. The next versions are in `docs/ROADMAP.md`; there is no release yet.
 
 ## Documents
 
@@ -21,6 +21,8 @@ LineReach is a QGIS tool for QGIS 3.44 and 4.x. For one municipality it finds th
 - [`linereach_core.py`](linereach_core.py): the core, the rules and calculations that need no map. Plain Python with no QGIS imports.
 - [`linereach_qgis.py`](linereach_qgis.py): the QGIS layer, the functions that work with QGIS layers and geometry.
 - [`linereach_algorithm.py`](linereach_algorithm.py): the Processing algorithm "Distance to power lines" and the LineReach group of the Processing Toolbox.
+- [`linereach_results.py`](linereach_results.py): the results, one function for each calculation that works with layers: travel time, urgency class and line sections, table by sub-area, completeness map, grid.
+- [`linereach_municipality.py`](linereach_municipality.py): the Processing algorithm "All results for one municipality", which gives all six outputs in one run and writes them to a folder with a run report.
 - [`linereach_plugin.py`](linereach_plugin.py): the plugin, which adds the LineReach group when QGIS starts and takes it away when the plugin is switched off.
 - [`__init__.py`](__init__.py): makes the folder a Python package and gives QGIS the plugin.
 - [`metadata.txt`](metadata.txt): what QGIS reads about the plugin: its name, its version and the versions of QGIS it runs in.
@@ -32,7 +34,7 @@ LineReach is a QGIS plugin. There is no release yet, so it is installed from a Z
 
     git archive --format=zip --prefix=linereach/ --output=linereach.zip HEAD
 
-In QGIS: Plugins, Manage and Install Plugins, Install from ZIP. The algorithms appear in the Processing Toolbox, in the group LineReach.
+In QGIS: Plugins, Manage and Install Plugins, Install from ZIP. The algorithms appear in the Processing Toolbox, in the group LineReach. The Processing plugin of QGIS must be switched on: the rasters of the grid are written with its GDAL algorithms.
 
 ## Data
 
