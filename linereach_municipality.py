@@ -14,6 +14,7 @@ import platform
 import processing
 from qgis.core import (
     Qgis,
+    QgsApplication,
     QgsProcessingAlgorithm,
     QgsProcessingException,
     QgsProcessingParameterCrs,
@@ -116,6 +117,9 @@ class Municipality(QgsProcessingAlgorithm):
         urgency = core.read_urgency(URGENCY_FILE)
 
         # Check the input
+        if QgsApplication.processingRegistry().algorithmById("gdal:rasterize") is None:
+            raise QgsProcessingException("the algorithm gdal:rasterize is missing: switch on the plugin Processing "
+                                         "(Plugins > Manage and Install Plugins > Installed) and run again")
         if crs.isGeographic():
             raise QgsProcessingException(f"{crs.authid()} is in degrees: give a projected CRS in metres")
         if not line_layers:
