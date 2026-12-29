@@ -8,3 +8,7 @@ robustness,top_sections,20,line sections,our choice
 robustness,min_kept,10,line sections,our choice: at least half of the top sections stay
 distances,seed,20261222,number,our choice: the date on which the sample is drawn; recorded and published before the draw
 travel_time,seed,20261226,number,our choice: the date on which the pairs are drawn; recorded and published before the draw
+robustness,band_factor_low,0.8,times,our choice: every boundary of the distance bands a fifth nearer
+robustness,band_factor_high,1.2,times,our choice: every boundary of the distance bands a fifth farther
+robustness,speed_factor_low,0.8,times,our choice: every road speed a fifth lower
+robustness,speed_factor_high,1.2,times,our choice: every road speed a fifth higher
