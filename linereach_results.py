@@ -102,7 +102,7 @@ def travel_times(buildings, boundary, roads_osm, stations, service: str, margin_
     graph = builder.graph()
     seconds = {}                             # station name -> seconds to every node
     for name, tied in zip(names, tied_points):
-        tree, cost = QgsGraphAnalyzer.dijkstra(graph, graph.findVertex(tied), 0)
+        _tree, cost = QgsGraphAnalyzer.dijkstra(graph, graph.findVertex(tied), 0)
         seconds[name] = cost
 
     def nearest_station(node: int, station_names: list[str]) -> tuple[float | None, str | None]:

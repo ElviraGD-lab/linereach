@@ -187,13 +187,13 @@ class Municipality(QgsProcessingAlgorithm):
         band_counts = core.count_by_band([building["band"] for building in layer.getFeatures()])
         summary = [
             f"buildings: {layer.featureCount()}; by band: {dict(sorted(band_counts.items()))}",
-            f"travel time: stations by day {time_numbers['stations by day']}, by night {time_numbers['stations by night']}; "
-            f"{time_numbers['road segments']} road segments, {time_numbers['graph nodes']} nodes, {time_numbers['graph edges']} edges; "
-            f"buildings with a travel time: {time_numbers['buildings with a travel time']}",
+            (f"travel time: stations by day {time_numbers['stations by day']}, by night {time_numbers['stations by night']}; "
+             f"{time_numbers['road segments']} road segments, {time_numbers['graph nodes']} nodes, {time_numbers['graph edges']} edges; "
+             f"buildings with a travel time: {time_numbers['buildings with a travel time']}"),
             f"urgency: {class_text}",
-            f"line sections: {urgency_numbers['sections']} of at most {section_m:g} m, "
-            f"{urgency_numbers['sections with buildings']} with buildings near them; "
-            f"buildings near a line: {urgency_numbers['buildings near a line']}",
+            (f"line sections: {urgency_numbers['sections']} of at most {section_m:g} m, "
+             f"{urgency_numbers['sections with buildings']} with buildings near them; "
+             f"buildings near a line: {urgency_numbers['buildings near a line']}"),
             f"grid: {grid_numbers['cells']} cells with residential buildings, {grid_numbers['cells shown']} shown",
         ]
         if table is not None:

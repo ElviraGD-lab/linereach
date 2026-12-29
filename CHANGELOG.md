@@ -1,5 +1,11 @@
 # Changelog
 
+## Towards 0.9
+
+### 29 December 2026
+- Tests on every push: `.github/workflows/tests.yml` runs the 16 tests of the core on GitHub with plain Python 3.12, without QGIS, and then the linter ruff 0.17.8. Settings of the linter in `pyproject.toml`: the rule on the order of imports (I001) is switched off, the tool keeps its own order.
+- Three remarks of the linter fixed: two lines of the run report written in several pieces now stand in parentheses (ISC004), and one name that is not used is `_tree` (RUF059). The calculation does not change: for Lena the run report is the same.
+
 ## 0.4, 29 December 2026
 
 The fourth version. It is not a release. The tool is a QGIS plugin, installed from a ZIP file in QGIS 3.44 and 4.x. One algorithm, "All results for one municipality", gives all six outputs of the specification in one run: the buildings with distance, band, travel time and urgency class; the line sections; the table by sub-area; the grid of zones with no individual buildings, as a layer and as two rasters; the completeness map of the line data; the run report. Lines that OpenStreetMap tags as conductors inside substations (`line=busbar`, `line=bay`) are left out and counted in the run report. The version of the tool is written in one place, `metadata.txt`. For Lena the run gives the same numbers as the separate calculations before it, in both versions of QGIS.

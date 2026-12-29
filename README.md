@@ -26,7 +26,9 @@ LineReach is a QGIS tool for QGIS 3.44 and 4.x. For one municipality it finds th
 - [`linereach_plugin.py`](linereach_plugin.py): the plugin, which adds the LineReach group when QGIS starts and takes it away when the plugin is switched off.
 - [`__init__.py`](__init__.py): makes the folder a Python package and gives QGIS the plugin.
 - [`metadata.txt`](metadata.txt): what QGIS reads about the plugin: its name, its version and the versions of QGIS it runs in.
-- [`tests/test_core.py`](tests/test_core.py): tests of the core. From this folder, with the Python of QGIS: `python -m unittest discover -s tests -v`.
+- [`tests/test_core.py`](tests/test_core.py): tests of the core. From this folder, with the Python of QGIS or with any Python 3.12 or later: `python -m unittest discover -s tests -v`.
+- [`.github/workflows/tests.yml`](.github/workflows/tests.yml): on GitHub, after every push, the tests of the core on plain Python and the linter.
+- [`pyproject.toml`](pyproject.toml): settings of the linter.
 
 ## Install
 
