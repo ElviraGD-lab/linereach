@@ -7,6 +7,13 @@
 - Three remarks of the linter fixed: two lines of the run report written in several pieces now stand in parentheses (ISC004), and one name that is not used is `_tree` (RUF059). The calculation does not change: for Lena the run report is the same.
 - OSF log: two decisions fixed before the tagged version (the tables of RQ1 are computed inside the boundary of the municipality; the statistics of H1 are computed outside QGIS, in Python 3.12 with SciPy and statsmodels) and a note: two announced exploratory analyses that need forest cover are not carried out.
 - Check "Robustness": how the recalculation is done is fixed before it (`CHECKS.md`, 29 December 2026; four factors in `config/checks.csv`).
+- Version 0.4.1, tag `v0.4.1`: the version with which development on Lena ends. From this tag to version 1.0 the code of the calculation and the settings files do not change.
+- Algorithm "All results for one municipality": at the start of the run it checks that the algorithm `gdal:rasterize` is there, and stops with a message that says what to switch on. Until now a run with the Processing plugin switched off stopped at the first raster, after three layers were written. The calculation does not change: for Lena the run report is the same.
+- Check "Dwellings" (Lena): 8,196 dwellings in the residential buildings of the cadastre (release of 21 August 2026) against 8,156 in the census of INE (1 January 2021), +0.5 %; threshold 10 %: passed.
+- Check "Travel time" with this version, on the 30 pairs drawn on 26 December 2026 and the times received from openrouteservice that day: 29 pairs with a route; ratio of the tool's time to that of openrouteservice from 0.528 to 1.011, median 0.715; none outside 1/10 to 10: not failed.
+- Check "Distances" by the voltage class of the nearest BTN line, as the rule of 23 December 2026 asks (buildings, confirmed against BTN, confirmed against the tool): below 100 kV 76, 59, 62; 100 to 150 kV 2, 1, 1; 220 kV 3, 3, 3; 400 kV 19, 7, 8. Two classes hold too few buildings to say anything; near the 400 kV lines 7 of 19 are confirmed.
+- Check "Robustness" (Lena), by the rule fixed before the recalculation: of the 20 top-priority line sections, 16 stay among the first 20 with the band boundaries times 0.8, 16 with the boundaries times 1.2, 12 with the road speeds times 0.8 and 16 with the speeds times 1.2. Smallest count 12, threshold 10: passed.
+- Documents: data register, INE census (D7) with its licence, attribution and download, the terms of openrouteservice (D8) as read on 26 December 2026; specification, section 5: the table by sub-area is a CSV file, the grid is a GeoPackage layer and two GeoTIFF rasters; sources D9 and D10 are marked as not used.
 
 ## 0.4, 29 December 2026
 

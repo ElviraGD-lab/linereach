@@ -1,6 +1,6 @@
 # LineReach: specification
 
-Version 0.10, 28 December 2026 (version 0.1: 29 November 2026). What changed in each version is recorded in `CHANGELOG.md`. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
+Version 0.11, 29 December 2026 (version 0.1: 29 November 2026). What changed in each version is recorded in `CHANGELOG.md`. This is the single statement of what the tool does. If the book, the code and this file disagree, this file is corrected first and the others follow.
 
 ## 1. The question
 
@@ -51,8 +51,8 @@ Buildings and lines are taken inside the municipality (lines also 1 km around it
 |---|---|---|---|
 | 1 | Residential buildings with distance, band, dwellings, travel time, class | GeoPackage | fire service, 112 |
 | 2 | Line sections with dwellings nearby, longest travel time, class | GeoPackage | distribution company |
-| 3 | Table by sub-area | GeoPackage and CSV | municipality |
-| 4 | Grid of urgency zones, no individual buildings | GeoTIFF | municipality, public |
+| 3 | Table by sub-area | CSV | municipality |
+| 4 | Grid of urgency zones, no individual buildings | GeoPackage and GeoTIFF | municipality, public |
 | 5 | Completeness map of the line data | GeoPackage | everyone |
 | 6 | Run report: inputs, their dates and versions, tool version, parameters | text | anyone who repeats the run |
 
