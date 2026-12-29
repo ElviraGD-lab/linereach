@@ -1,6 +1,8 @@
 # Changelog
 
-## Towards 0.9
+## 0.9, 29 December 2026
+
+The fifth version. It is not a release. The six checks of `CHECKS.md` have been run and reported: totals (the dwellings by sub-area equal the dwellings by building: Lena 8,196, Cabrales 3,260), dwellings against the census (passed), travel time (not failed), robustness (passed), portability (the run on Cabrales with no change to the code: passed), and distances, which did not reach its threshold (70 of 100 buildings confirmed against 90) because the line maps do not hold every line seen on the orthophoto, not because of the calculation. The tests run on GitHub after every push. The code of the calculation and the settings files are those of the tag `v0.4.1`: version 0.9 changes the version number and the documents only.
 
 ### 29 December 2026
 - Tests on every push: `.github/workflows/tests.yml` runs the 16 tests of the core on GitHub with plain Python 3.12, without QGIS, and then the linter ruff 0.17.8. Settings of the linter in `pyproject.toml`: the rule on the order of imports (I001) is switched off, the tool keeps its own order.
@@ -18,6 +20,7 @@
 - Study: the agreement of the three line maps (RQ1) and the dwellings near lines by line map (RQ2), for Lena and Cabrales, with the exploratory tables announced for them; the figures are in the OSF log (`docs/OSF-LOG.md`, 29 December 2026).
 - Data register: the downloads for Cabrales (boundary and parishes, IDEAS lines, cadastre buildings).
 - Position error of the lines (RQ3 of the study): the seed, 20261229, and the rule of the simulation are fixed before it is made: 1,000 realisations; every line feature shifted as a whole by a random vector, normal with a standard deviation of 2.12 m on each axis and never longer than 5 m (the stated accuracy of BTN); line inputs BTN alone, and BTN and OpenStreetMap together; in each realisation the dwellings nearer than 25 m to a line; reported as the median and the 2.5th and 97.5th percentiles.
+- Position error of the lines (RQ3), 1,000 realisations with seed 20261229: dwellings nearer than 25 m with the lines as mapped, then the median and the 2.5th and 97.5th percentiles of the 1,000 counts. Lena: BTN alone 272, then 274 and 266 to 292; BTN and OpenStreetMap together 397, then 404 and 393 to 423. Cabrales: BTN alone 147, then 145 and 137 to 152; BTN and OpenStreetMap together 261, then 260 and 245 to 272. The error of position moves the count by a few per cent, far less than the choice of the map does.
 
 ## 0.4, 29 December 2026
 
