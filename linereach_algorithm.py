@@ -27,12 +27,14 @@ from qgis.core import (
     QgsProcessingParameterMultipleLayers,
     QgsProcessingParameterString,
     QgsProcessingProvider,
+    QgsProviderRegistry,
     QgsSpatialIndex,
 )
 from qgis.PyQt.QtCore import QMetaType
 
 from . import linereach_core as core
 from . import linereach_qgis
+from . import linereach_results as results
 
 TOOL_FOLDER = Path(__file__).resolve().parent
 BANDS_FILE = TOOL_FOLDER / "config" / "distance_bands.csv"
@@ -52,10 +54,12 @@ def sha256_of(path: Path) -> str:
 
 def describe_layer(layer, count: int) -> str:
     """One line of the run report about an input layer: its name, features, file and the checksum of the file."""
-    path = Path(layer.source().split("|")[0])
+    parts = QgsProviderRegistry.instance().decodeUri(layer.providerType(), layer.source())
+    path = Path(parts.get("path") or "no file")
+    features = f"{count} features" if count >= 0 else "features not counted"
     if not path.is_file():
-        return f"{layer.name()}, {count} features, not saved in a file"
-    return f"{layer.name()}, {count} features, file {path.name}, SHA-256 {sha256_of(path)}"
+        return f"{layer.name()}, {features}, not saved in a file"
+    return f"{layer.name()}, {features}, file {path.name}, SHA-256 {sha256_of(path)}"
 
 
 class DistanceToLines(QgsProcessingAlgorithm):
@@ -110,7 +114,15 @@ class DistanceToLines(QgsProcessingAlgorithm):
         # Calculate
         request = QgsFeatureRequest().setDestinationCrs(crs, context.transformContext())
         flags = QgsSpatialIndex.Flag.FlagStoreFeatureGeometries
-        indexes = {layer.name(): QgsSpatialIndex(layer.getFeatures(request), flags=flags) for layer in line_layers}
+        indexes = {}
+        left_out = {}                            # layer name -> conductors inside substations that are left out
+        for layer in line_layers:
+            line_request = QgsFeatureRequest(request)
+            expression = results.overhead_filter(layer)
+            if expression:
+                line_request.setFilterExpression(expression)
+            indexes[layer.name()] = QgsSpatialIndex(layer.getFeatures(line_request), flags=flags)
+            left_out[layer.name()] = layer.featureCount() - sum(1 for line in layer.getFeatures(line_request))
 
         fields = QgsFields(buildings.fields())
         fields.append(QgsField("distance_m", QMetaType.Type.Double))
@@ -149,7 +161,8 @@ class DistanceToLines(QgsProcessingAlgorithm):
             f"CRS of the run: {crs.authid()}",
             f"buildings: {describe_layer(buildings_layer, total)}",
         ]
-        report += [f"lines: {describe_layer(layer, layer.featureCount())}" for layer in line_layers]
+        report += [f"lines: {describe_layer(layer, layer.featureCount())}; "
+                   f"conductors inside substations left out: {left_out[layer.name()]}" for layer in line_layers]
         report.append(f"settings: config/distance_bands.csv, SHA-256 {sha256_of(BANDS_FILE)}")
         report.append(f"result: {summary}")
         Path(report_path).write_text("\n".join(report) + "\n", encoding="utf-8")
@@ -166,4 +179,6 @@ class LineReachProvider(QgsProcessingProvider):
         return "LineReach"
 
     def loadAlgorithms(self):
+        from .linereach_municipality import Municipality
         self.addAlgorithm(DistanceToLines())
+        self.addAlgorithm(Municipality())
