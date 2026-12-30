@@ -1,0 +1,34 @@
+Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1, statsmodels 0.15.0
+exposure: exposure_full.csv, SHA-256 6c643cc378751198c56ef47ee884940acad9865d1dd641dd6a6c674748158eb4
+neighbours: neighbours.csv, 190 pairs
+112 incidents: sepa_112_trees_powerlines_2012_2026.csv, SHA-256 4d9284d22c24471165e1af2bd80f72f6340c844b9fc2b10b5ff205e77c4f893f
+  rows 32847, incidents 35461, from 2012-06-15 to 2026-11-19; without a municipality, left out: 0
+municipalities 78; dwellings 658333; line-related incidents 6550 (sum of three types; one incident can be listed under more than one), road incidents 16910
+E(m), share of dwellings nearer than 25 m: from 0.00% to 11.72%, median 2.97%; municipalities with E = 0: 2
+R(m), line-related incidents per 1000 dwellings: from 0.0 to 37.3, median 14.9; municipalities with no incident: 1
+
+PRIMARY TEST (H1, confirmatory)
+  Spearman rho = 0.096, one-sided p = 0.2004, N = 78, alpha = 0.05
+  H1 is not supported (this is not evidence of no association)
+
+FURTHER CHECKS
+  leave-one-out: rho from 0.062 to 0.129
+  comparison outcome (tree or branch on a road or vehicle): rho = 0.173, one-sided p = 0.0645
+  the association of H1 cannot be distinguished from general storm and forest exposure
+
+SECONDARY MODEL (negative binomial, NB2, log link, offset log of the dwellings)
+  incidence rate ratio per 10 percentage points of exposure: 1.250 (95 % CI 0.722 to 2.165)
+  dispersion 0.228; likelihood-ratio test against Poisson: 1600.7, p = 0.0000
+  Moran's I of the Pearson residuals: 0.236, pseudo p = 0.002 (999 permutations, queen contiguity): spatial autocorrelation, a limitation
+
+ROBUSTNESS (exploratory)
+  lines btn_osm, threshold 10 m: rho = 0.107, one-sided p = 0.1744
+  lines osm, threshold 25 m: rho = 0.111, one-sided p = 0.1676
+  lines btn, threshold 25 m: rho = 0.148, one-sided p = 0.0980
+  lines ideas, threshold 25 m: rho = -0.012, one-sided p = 0.5407
+
+EXPLORATORY
+  incidents per 100 km of line, 77 municipalities with a mapped line: rho = -0.403, one-sided p = 0.9999
+  years 2012-2018: 1948 line-related incidents, rho = 0.254, one-sided p = 0.0125
+  years 2019-2026: 4602 line-related incidents, rho = 0.027, one-sided p = 0.4061
+  years 2014-2026: 6339 line-related incidents, rho = 0.092, one-sided p = 0.2127

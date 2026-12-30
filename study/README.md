@@ -15,6 +15,7 @@ The files of the registered test of hypothesis H1 (doi:10.17605/OSF.IO/2CF6X, se
 | `exposure_full.sha256` | SHA-256 checksum of the complete table of exposure, which is kept by the author |
 | `neighbours.csv` | the pairs of municipalities whose boundaries touch |
 | `h1_test.py` | the statistical test: Python 3.12 with NumPy, SciPy and statsmodels, no QGIS |
+| `h1_result.txt` | the complete output of the test, started once on 30 December 2026 at 04:47 CET |
 
 ## The table of exposure
 
