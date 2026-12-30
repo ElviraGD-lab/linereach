@@ -1,0 +1,7 @@
+# What `git archive` leaves out of the plugin package: files a user of QGIS does not need.
+.gitattributes export-ignore
+.gitignore export-ignore
+.githooks export-ignore
+.github export-ignore
+tests export-ignore
+pyproject.toml export-ignore

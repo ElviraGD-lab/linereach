@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0, 30 December 2026
+
+The first release. The calculation is that of version 0.9: the code of the calculation and the settings files are those of the tag `v0.4.1`. New are the text for users in `README.md`, the package of the plugin and its metadata. From this version the number has three parts, as the QGIS plugin repository asks.
+
+### 30 December 2026
+- Text for users in `README.md`: how to install the plugin, what the tool needs, what it writes, what the run report records, and what the results do not say.
+- `metadata.txt`: version 1.0.0; the home page of the plugin, tags, a changelog entry and the flags `experimental` and `deprecated`; the description says that the plugin has no dependencies besides QGIS.
+- `.gitattributes`: `git archive` leaves out of the plugin package what a user of QGIS does not need: the tests, the settings of the linter, the GitHub workflows, the local hook and the Git settings files. The package holds 23 files.
+- `CITATION.cff`: version and date of the release.
+- Checked on the package: it installs from the ZIP file into an empty profile of QGIS 4.4.0 and of QGIS 3.44.16 and shows version 1.0.0 and the two algorithms. In both, the run on Lena gives the run report of version 0.4.1 except for the lines of the tool version, the time of the run and the version of QGIS, and for each of the 4,183 residential buildings the same distance, band, line layer, travel times, urgency class and line section.
+- The code of the package read with flake8 7.5.0, bandit 1.9.4 and detect-secrets 1.5.0, the kinds of tools the scan of the QGIS plugin repository uses: no error, no security finding, no secret. Four functions are above the complexity limit of 10 that the scan reports as a warning (`read_bands`, `read_urgency`, `travel_times`, `Municipality.processAlgorithm`); the code of the calculation stays as tagged.
+
 ## 0.9, 29 December 2026
 
 The fifth version. It is not a release. The six checks of `CHECKS.md` have been run and reported: totals (the dwellings by sub-area equal the dwellings by building: Lena 8,196, Cabrales 3,260), dwellings against the census (passed), travel time (not failed), robustness (passed), portability (the run on Cabrales with no change to the code: passed), and distances, which did not reach its threshold (70 of 100 buildings confirmed against 90) because the line maps do not hold every line seen on the orthophoto, not because of the calculation. The tests run on GitHub after every push. The code of the calculation and the settings files are those of the tag `v0.4.1`: version 0.9 changes the version number and the documents only.

@@ -1,12 +1,17 @@
 [general]
 name=LineReach
 description=Residential buildings near overhead power lines, and how long help takes to reach them
-about=For one municipality, in one run: residential buildings with the distance to the nearest overhead power line, the travel time of a fire engine and an urgency class; line sections with the buildings near them; a table by sub-area; a 1 km grid with no individual buildings; a completeness map of the line data; a run report. Everything that depends on the place is an input. The tool measures consequences, not the probability of a line failure.
-version=0.9
+about=For one municipality, in one run: residential buildings with the distance to the nearest overhead power line, the travel time of a fire engine and an urgency class; line sections with the buildings near them; a table by sub-area; a 1 km grid with no individual buildings; a completeness map of the line data; a run report. Everything that depends on the place is an input. The tool measures consequences, not the probability of a line failure. No dependencies besides QGIS; the Processing plugin of QGIS must be switched on.
+version=1.0.0
 qgisMinimumVersion=3.44
 qgisMaximumVersion=4.99
 author=Elvira Gayanova
 email=204414890+ElviraGD-lab@users.noreply.github.com
+homepage=https://github.com/ElviraGD-lab/linereach#readme
 repository=https://github.com/ElviraGD-lab/linereach
 tracker=https://github.com/ElviraGD-lab/linereach/issues
+tags=power lines,emergency response,buildings,travel time,exposure,processing
+changelog=1.0.0, 30 December 2026: the first release. All six outputs for one municipality in one run, in QGIS 3.44 and 4.x; every check of CHECKS.md run and reported; text for users in README.md.
+experimental=False
+deprecated=False
 hasProcessingProvider=yes
