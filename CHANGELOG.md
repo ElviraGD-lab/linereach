@@ -12,6 +12,7 @@ The version for the QGIS plugin repository. One change to the plugin against 1.0
 - Release 1.0.1 published on GitHub (tag `v1.0.1`) and archived by Zenodo: https://doi.org/10.5281/zenodo.25774338. Its package differs from the package of 1.0.0 in `metadata.txt` and in five documents (`README.md`, `CHANGELOG.md`, `CITATION.cff`, `docs/ROADMAP.md`, `docs/OSF-LOG.md`); it installs in QGIS 4.4.0 and in QGIS 3.44.16 and shows version 1.0.1 and the two algorithms.
 - The package of 1.0.1 uploaded to the QGIS plugin repository: https://plugins.qgis.org/plugins/linereach/. The scan of the repository: 5 checks of 5 passed, no issue found. The plugin is listed there after the e-mail address of the author is confirmed and a reviewer of the repository approves the version.
 - The Qt6 check of the repository, which is informational and blocks nothing, names one place: `QgsVectorLayerDirector.DirectionBoth` in `linereach_results.py`, an enum value written without the name of its enum. QGIS 4.4.0 accepts the short name, and the plugin runs there as it is (see 1.0.0). The full name, `QgsVectorLayerDirector.Direction.DirectionBoth`, is the same value in QGIS 3.44.16 and in QGIS 4.4.0. It goes into the first version after the study (`docs/ROADMAP.md`): until the study is complete the code of the calculation stays as tagged.
+- OSF log: the registration of the study updated on OSF on 30 December 2026, before the exposure of the 78 municipalities is computed (`docs/OSF-LOG.md`).
 
 ## 1.0.0, 30 December 2026
 
