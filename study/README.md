@@ -16,6 +16,9 @@ The files of the registered test of hypothesis H1 (doi:10.17605/OSF.IO/2CF6X, se
 | `neighbours.csv` | the pairs of municipalities whose boundaries touch |
 | `h1_test.py` | the statistical test: Python 3.12 with NumPy, SciPy and statsmodels, no QGIS |
 | `h1_result.txt` | the complete output of the test, started once on 30 December 2026 at 04:47 CET |
+| `h1_residuals.py` | exploratory: the same secondary model, fitted with the functions of `h1_test.py`; writes the Pearson residual of every municipality |
+| `residuals_map.py` | QGIS script: the map of those residuals |
+| `h1_residuals_map.png` | the map: red, more line-related incidents than the model expects; blue, fewer |
 
 ## The table of exposure
 
