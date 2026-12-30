@@ -1,0 +1,11 @@
+LineReach run report
+tool: LineReach 1.0.1, algorithm linereach:distances
+run: 2026-12-30T03:29:36+01:00
+QGIS: 4.4.0-Auckland
+Python: 3.12.11
+area and data dates: exposure of the 78 municipalities of Asturias: btn
+CRS of the run: EPSG:25830
+buildings: residential_buildings, 244663 features, file buildings.gpkg, SHA-256 feac14b12ddb97255a341f193113830bc06bcddb27535007d08243754de4279d
+lines: lines_btn, 1060 features, file lines.gpkg, SHA-256 ceb7296c51e93ed5e65689f50ffba9b04a39d5a018ee00ca45aac17d92f0906d; conductors inside substations left out: 0
+settings: config/distance_bands.csv, SHA-256 dea403dbaf6d178f29b95fc71aebc0c6f84ffcc4d91f45f9932f6b8fa8b61c97
+result: 244663 buildings of 244663; buildings by band: {1: 1366, 2: 3524, 3: 8066, 4: 18675, 5: 213032}

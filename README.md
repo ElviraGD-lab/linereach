@@ -75,6 +75,7 @@ The buildings layer stays with whoever runs the tool. What is published are tota
 - [`CHECKS.md`](CHECKS.md): how the result is verified. Written before the first calculation.
 - [`docs/OSF-LOG.md`](docs/OSF-LOG.md): the log of the preregistered study: every deviation from the registered plan and every note, with its date and reason.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): the versions of the tool.
+- [`study/`](study/): the test of the registered hypothesis across the 78 municipalities of Asturias: scripts, the table of exposure and its checksum.
 - [`CHANGELOG.md`](CHANGELOG.md): what changed and when.
 
 ## Code
