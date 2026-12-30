@@ -4,7 +4,7 @@ Homes within reach of overhead power lines, and how long help takes to reach the
 
 LineReach is a QGIS tool for QGIS 3.44 and 4.x. For one municipality it finds the residential buildings that stand close to overhead power lines, counts the dwellings in them, and estimates how long a fire engine needs to drive there from the nearest station. It reports the result for three kinds of user: by building, by line section, and by territory.
 
-> Status: version 1.0.0, the first release (30 December 2026, `CHANGELOG.md`). Every check of `CHECKS.md` has been run and reported. The code of the calculation and the settings files are those of the tag `v0.4.1`, the version that ran on a second municipality with no change.
+> Status: version 1.0.1 (30 December 2026, `CHANGELOG.md`); the first release was 1.0.0, of the same day. Every check of `CHECKS.md` has been run and reported. The code of the calculation and the settings files are those of the tag `v0.4.1`, the version that ran on a second municipality with no change.
 
 ## Install
 
@@ -17,7 +17,7 @@ The two algorithms appear in the Processing Toolbox, in the group LineReach: "Al
 
 The ZIP file of a release is made from this repository with one command; the file `.gitattributes` names what is left out of it:
 
-    git archive --format=zip --prefix=linereach/ --output=linereach.zip v1.0.0
+    git archive --format=zip --prefix=linereach/ --output=linereach.zip v1.0.1
 
 ## What the tool needs
 
@@ -102,7 +102,7 @@ https://elviragd-lab.github.io/field-to-code-pyqgis/
 
 ## How to cite
 
-As `CITATION.cff` says.
+As `CITATION.cff` says. Every release is archived on Zenodo. The DOI of all versions is https://doi.org/10.5281/zenodo.25774276; release 1.0.0 is https://doi.org/10.5281/zenodo.25774277.
 
 ## Licence
 

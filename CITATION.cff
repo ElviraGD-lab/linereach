@@ -6,7 +6,7 @@ abstract: >-
   lines in a municipality and estimates how long a fire engine takes to reach
   them.
 type: software
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-30"
 authors:
   - family-names: Gayanova

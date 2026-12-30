@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1, 30 December 2026
+
+The version for the QGIS plugin repository. One change to the plugin against 1.0.0: the e-mail address of the author in `metadata.txt`. The upload form of the repository asks the author to confirm that this address is kept current and that letters to it are answered; the address in 1.0.0 was a GitHub address that receives no mail. The code of the calculation and the settings files are those of the tag `v0.4.1`.
+
+### 30 December 2026
+- Release 1.0.0 published on GitHub (tag `v1.0.0`) and archived by Zenodo: https://doi.org/10.5281/zenodo.25774277. The DOI of all versions: https://doi.org/10.5281/zenodo.25774276.
+- `metadata.txt`: an e-mail address of the author that is read; version 1.0.1.
+- `README.md`: how to cite, with the DOI. `CITATION.cff`: the version.
+- OSF log: a note on the releases.
+
 ## 1.0.0, 30 December 2026
 
 The first release. The calculation is that of version 0.9: the code of the calculation and the settings files are those of the tag `v0.4.1`. New are the text for users in `README.md`, the package of the plugin and its metadata. From this version the number has three parts, as the QGIS plugin repository asks.
